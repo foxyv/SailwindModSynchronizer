@@ -35,6 +35,16 @@ RELEASE_LAYOUTS = [
         ),
     ),
     (
+        "airenelias/SailwindMods",
+        "com.airenelias.freehandcharting",
+        "1.0.0",
+        "FreehandCharting-1.0.0.zip",
+        (
+            "BepInEx/plugins/FreehandCharting/FreehandCharting.dll",
+            "BepInEx/plugins/FreehandCharting/FreehandCharting.assets",
+        ),
+    ),
+    (
         "AugSphere/BetterDrag",
         "com.AugSphere.BetterDrag",
         "v1.4.0",
@@ -181,6 +191,21 @@ RELEASE_LAYOUTS = [
         "com.nandbrew.shipshape-1.4.0.zip",
         (
             "ShipShape/ShipShape.dll",
+        ),
+    ),
+    (
+        "Skeptic043/Chartroom-at-Sea",
+        "com.skeptic043.sailwind.chartroomatsea",
+        "v0.2.5",
+        "ChartroomAtSea-0.2.5.zip",
+        (
+            "manifest.json",
+            "README.md",
+            "CHANGELOG.md",
+            "LICENSE",
+            "THIRD-PARTY-NOTICES.md",
+            "icon.png",
+            "BepInEx/plugins/ChartroomAtSea/ChartroomAtSea.dll",
         ),
     ),
     (
