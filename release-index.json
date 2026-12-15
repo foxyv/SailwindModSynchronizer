@@ -1,0 +1,2834 @@
+{
+  "generated_at": "2026-12-15T00:59:04Z",
+  "repos": {
+    "https://github.com/airenelias/sailwindmods": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/airenelias/SailwindMods/releases/download/1.0.1/FreehandCharting-1.0.1.zip",
+            "name": "FreehandCharting-1.0.1.zip",
+            "size": 559797
+          }
+        ],
+        "html_url": "https://github.com/airenelias/SailwindMods/releases/tag/1.0.1",
+        "name": "Freehand Charting 1.0.1",
+        "prerelease": false,
+        "tag": "1.0.1"
+      }
+    },
+    "https://github.com/alesparise/cookedinfo-sailwind-mod": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/alesparise/CookedInfo-Sailwind-Mod/releases/download/v1.2.3/CookedInfo.dll",
+            "name": "CookedInfo.dll",
+            "size": 9728
+          }
+        ],
+        "html_url": "https://github.com/alesparise/CookedInfo-Sailwind-Mod/releases/tag/v1.2.3",
+        "name": "CookedInfo 1.2.3",
+        "prerelease": false,
+        "tag": "v1.2.3"
+      }
+    },
+    "https://github.com/alesparise/dinghies-sailwind-mod": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/alesparise/Dinghies-Sailwind-Mod/releases/download/v1.0.11/Dinghies.zip",
+            "name": "Dinghies.zip",
+            "size": 19745034
+          }
+        ],
+        "html_url": "https://github.com/alesparise/Dinghies-Sailwind-Mod/releases/tag/v1.0.11",
+        "name": "Dinghies v1.0.11",
+        "prerelease": false,
+        "tag": "v1.0.11"
+      }
+    },
+    "https://github.com/alesparise/fflparaw-sailwind-mod": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/alesparise/FFLParaw-Sailwind-Mod/releases/download/v0.0.0-beta.4/Paraw.zip",
+            "name": "Paraw.zip",
+            "size": 16467833
+          }
+        ],
+        "html_url": "https://github.com/alesparise/FFLParaw-Sailwind-Mod/releases/tag/v0.0.0-beta.4",
+        "name": "FFL Paraw v0.0.0-beta.4",
+        "prerelease": true,
+        "tag": "v0.0.0-beta.4"
+      }
+    },
+    "https://github.com/alesparise/passagedude-sailwind-mod": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/alesparise/PassageDude-Sailwind-Mod/releases/download/v1.0.6/PassageDude.zip",
+            "name": "PassageDude.zip",
+            "size": 17185295
+          }
+        ],
+        "html_url": "https://github.com/alesparise/PassageDude-Sailwind-Mod/releases/tag/v1.0.6",
+        "name": "PassageDude v1.0.6",
+        "prerelease": false,
+        "tag": "v1.0.6"
+      }
+    },
+    "https://github.com/alesparise/profit-percent-sailwind-mod": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/alesparise/Profit-Percent-Sailwind-Mod/releases/download/v1.2.1/ProfitPercent.dll",
+            "name": "ProfitPercent.dll",
+            "size": 16896
+          }
+        ],
+        "html_url": "https://github.com/alesparise/Profit-Percent-Sailwind-Mod/releases/tag/v1.2.1",
+        "name": "Profit Percent v1.2.1",
+        "prerelease": false,
+        "tag": "v1.2.1"
+      }
+    },
+    "https://github.com/alesparise/sailinfo-sailwind-mod": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/alesparise/SailInfo-Sailwind-Mod/releases/download/v1.2.1/SailInfo.dll",
+            "name": "SailInfo.dll",
+            "size": 33280
+          }
+        ],
+        "html_url": "https://github.com/alesparise/SailInfo-Sailwind-Mod/releases/tag/v1.2.1",
+        "name": "SailInfo v1.2.1",
+        "prerelease": false,
+        "tag": "v1.2.1"
+      }
+    },
+    "https://github.com/alesparise/shipyardcodes-sailwind-mod": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/alesparise/ShipyardCodes-Sailwind-Mod/releases/download/v1.0.0/ShipyardCodes.zip",
+            "name": "ShipyardCodes.zip",
+            "size": 551142
+          }
+        ],
+        "html_url": "https://github.com/alesparise/ShipyardCodes-Sailwind-Mod/releases/tag/v1.0.0",
+        "name": "ShipyardCodes v1.0.0",
+        "prerelease": false,
+        "tag": "v1.0.0"
+      }
+    },
+    "https://github.com/appsailwindmods/sailwindmoddinghelper": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/AppSailwindMods/SailwindModdingHelper/releases/download/2.1.1/SailwindModdingHelper.zip",
+            "name": "SailwindModdingHelper.zip",
+            "size": 347599
+          }
+        ],
+        "html_url": "https://github.com/AppSailwindMods/SailwindModdingHelper/releases/tag/2.1.1",
+        "name": "2.1.1",
+        "prerelease": false,
+        "tag": "2.1.1"
+      }
+    },
+    "https://github.com/aquilarts/oldchronian": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Aquilarts/OldChronian/releases/download/v0.6.0/OldChronian.zip",
+            "name": "OldChronian.zip",
+            "size": 253288976
+          }
+        ],
+        "html_url": "https://github.com/Aquilarts/OldChronian/releases/tag/v0.6.0",
+        "name": "OldChronian v0.6.0",
+        "prerelease": false,
+        "tag": "v0.6.0"
+      }
+    },
+    "https://github.com/augsphere/betterdrag": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": {
+        "assets": [
+          {
+            "download_url": "https://github.com/AugSphere/BetterDrag/releases/download/v1.4.1-beta.13/BetterDrag-1.4.1-beta.13.zip",
+            "name": "BetterDrag-1.4.1-beta.13.zip",
+            "size": 18656
+          }
+        ],
+        "html_url": "https://github.com/AugSphere/BetterDrag/releases/tag/v1.4.1-beta.13",
+        "name": "v.1.4.1-beta.13",
+        "prerelease": true,
+        "tag": "v1.4.1-beta.13"
+      },
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/AugSphere/BetterDrag/releases/download/v1.4.0/BetterDrag-1.4.0.zip",
+            "name": "BetterDrag-1.4.0.zip",
+            "size": 16909
+          }
+        ],
+        "html_url": "https://github.com/AugSphere/BetterDrag/releases/tag/v1.4.0",
+        "name": "v.1.4.0",
+        "prerelease": false,
+        "tag": "v1.4.0"
+      }
+    },
+    "https://github.com/bepinex/bepinex.configurationmanager": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/BepInEx/BepInEx.ConfigurationManager/releases/download/v19.1/BepInEx.ConfigurationManager_IL2CPP_v19.1.zip",
+            "name": "BepInEx.ConfigurationManager_IL2CPP_v19.1.zip",
+            "size": 99935
+          },
+          {
+            "download_url": "https://github.com/BepInEx/BepInEx.ConfigurationManager/releases/download/v19.1/BepInEx.ConfigurationManager_BepInEx5_v19.1.zip",
+            "name": "BepInEx.ConfigurationManager_BepInEx5_v19.1.zip",
+            "size": 75086
+          }
+        ],
+        "html_url": "https://github.com/BepInEx/BepInEx.ConfigurationManager/releases/tag/v19.1",
+        "name": "BepInEx.ConfigurationManager v19.1",
+        "prerelease": false,
+        "tag": "v19.1"
+      }
+    },
+    "https://github.com/bryanp-jp19/sailwindsealifemod": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/BryanP-JP19/SailwindSeaLifeMod/releases/download/0.1.20/SeaLifeMod-0.1.20.zip",
+            "name": "SeaLifeMod-0.1.20.zip",
+            "size": 9969892
+          }
+        ],
+        "html_url": "https://github.com/BryanP-JP19/SailwindSeaLifeMod/releases/tag/0.1.20",
+        "name": "0.1.20 - Random Encounters backward compatibility",
+        "prerelease": false,
+        "tag": "0.1.20"
+      }
+    },
+    "https://github.com/bryon82/sailwindbetterfishing": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/bryon82/SailwindBetterFishing/releases/download/v1.7.2/BetterFishing-1.7.2.zip",
+            "name": "BetterFishing-1.7.2.zip",
+            "size": 23116116
+          }
+        ],
+        "html_url": "https://github.com/bryon82/SailwindBetterFishing/releases/tag/v1.7.2",
+        "name": "v1.7.2",
+        "prerelease": false,
+        "tag": "v1.7.2"
+      }
+    },
+    "https://github.com/bryon82/sailwindbetterlanternsandlights": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/bryon82/SailwindBetterLanternsAndLights/releases/download/v1.2.0/BetterLanternsAndLights-1.2.0.zip",
+            "name": "BetterLanternsAndLights-1.2.0.zip",
+            "size": 10160
+          }
+        ],
+        "html_url": "https://github.com/bryon82/SailwindBetterLanternsAndLights/releases/tag/v1.2.0",
+        "name": "v1.2.0",
+        "prerelease": false,
+        "tag": "v1.2.0"
+      }
+    },
+    "https://github.com/bryon82/sailwindbetternpcboats": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/bryon82/SailwindBetterNPCBoats/releases/download/v0.3.1/BetterNPCBoats-0.3.1.zip",
+            "name": "BetterNPCBoats-0.3.1.zip",
+            "size": 12044
+          }
+        ],
+        "html_url": "https://github.com/bryon82/SailwindBetterNPCBoats/releases/tag/v0.3.1",
+        "name": "v0.3.1",
+        "prerelease": false,
+        "tag": "v0.3.1"
+      }
+    },
+    "https://github.com/bryon82/sailwindbitsandbobsradredux": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/bryon82/SailwindBitsAndBobsRadRedux/releases/download/v1.4.0/BitsAndBobsRadRedux-1.4.0.zip",
+            "name": "BitsAndBobsRadRedux-1.4.0.zip",
+            "size": 2102392
+          }
+        ],
+        "html_url": "https://github.com/bryon82/SailwindBitsAndBobsRadRedux/releases/tag/v1.4.0",
+        "name": "v1.4.0",
+        "prerelease": false,
+        "tag": "v1.4.0"
+      }
+    },
+    "https://github.com/bryon82/sailwindclimate": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/bryon82/SailwindClimate/releases/download/v1.5.1/Climate-1.5.1.zip",
+            "name": "Climate-1.5.1.zip",
+            "size": 4669678
+          }
+        ],
+        "html_url": "https://github.com/bryon82/SailwindClimate/releases/tag/v1.5.1",
+        "name": "v1.5.1",
+        "prerelease": false,
+        "tag": "v1.5.1"
+      }
+    },
+    "https://github.com/bryon82/sailwindeconomicevents": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/bryon82/SailwindEconomicEvents/releases/download/v1.4.0/EconomicEvents-1.4.0.zip",
+            "name": "EconomicEvents-1.4.0.zip",
+            "size": 20193
+          }
+        ],
+        "html_url": "https://github.com/bryon82/SailwindEconomicEvents/releases/tag/v1.4.0",
+        "name": "v1.4.0",
+        "prerelease": false,
+        "tag": "v1.4.0"
+      }
+    },
+    "https://github.com/bryon82/sailwindhookshangmore": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/bryon82/SailwindHooksHangMore/releases/download/v2.3.1/HooksHangMore-2.3.1.zip",
+            "name": "HooksHangMore-2.3.1.zip",
+            "size": 15875
+          }
+        ],
+        "html_url": "https://github.com/bryon82/SailwindHooksHangMore/releases/tag/v2.3.1",
+        "name": "v2.3.1",
+        "prerelease": false,
+        "tag": "v2.3.1"
+      }
+    },
+    "https://github.com/bryon82/sailwindmodsavebackups": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/bryon82/SailwindModSaveBackups/releases/download/v1.2.0/ModSaveBackups-1.2.0.zip",
+            "name": "ModSaveBackups-1.2.0.zip",
+            "size": 5042
+          }
+        ],
+        "html_url": "https://github.com/bryon82/SailwindModSaveBackups/releases/tag/v1.2.0",
+        "name": "v1.2.0",
+        "prerelease": false,
+        "tag": "v1.2.0"
+      }
+    },
+    "https://github.com/bryon82/sailwindmodversionchecker": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/bryon82/SailwindModVersionChecker/releases/download/v1.3.3/ModVersionChecker-1.3.3.zip",
+            "name": "ModVersionChecker-1.3.3.zip",
+            "size": 268976
+          }
+        ],
+        "html_url": "https://github.com/bryon82/SailwindModVersionChecker/releases/tag/v1.3.3",
+        "name": "v1.3.3",
+        "prerelease": false,
+        "tag": "v1.3.3"
+      }
+    },
+    "https://github.com/bryon82/sailwindradfixes": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/bryon82/SailwindRadFixes/releases/download/v1.3.5/RadFixes-1.3.5.zip",
+            "name": "RadFixes-1.3.5.zip",
+            "size": 14822
+          }
+        ],
+        "html_url": "https://github.com/bryon82/SailwindRadFixes/releases/tag/v1.3.5",
+        "name": "v1.3.5",
+        "prerelease": false,
+        "tag": "v1.3.5"
+      }
+    },
+    "https://github.com/bryon82/sailwindradrefinements": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/bryon82/SailwindRadRefinements/releases/download/v1.11.0/RadRefinements-1.11.0.zip",
+            "name": "RadRefinements-1.11.0.zip",
+            "size": 22171
+          }
+        ],
+        "html_url": "https://github.com/bryon82/SailwindRadRefinements/releases/tag/v1.11.0",
+        "name": "v1.11.0",
+        "prerelease": false,
+        "tag": "v1.11.0"
+      }
+    },
+    "https://github.com/bryon82/sailwindrandomencounters": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/bryon82/SailwindRandomEncounters/releases/download/v2.0.1/RandomEncounters-2.0.1.zip",
+            "name": "RandomEncounters-2.0.1.zip",
+            "size": 1984948
+          }
+        ],
+        "html_url": "https://github.com/bryon82/SailwindRandomEncounters/releases/tag/v2.0.1",
+        "name": "v2.0.1",
+        "prerelease": false,
+        "tag": "v2.0.1"
+      }
+    },
+    "https://github.com/bryon82/sailwindsail-a-dex": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/bryon82/SailwindSail-a-dex/releases/download/v2.0.0/Sail-a-dex-2.0.0.zip",
+            "name": "Sail-a-dex-2.0.0.zip",
+            "size": 655956
+          }
+        ],
+        "html_url": "https://github.com/bryon82/SailwindSail-a-dex/releases/tag/v2.0.0",
+        "name": "v2.0.0",
+        "prerelease": false,
+        "tag": "v2.0.0"
+      }
+    },
+    "https://github.com/bryon82/sailwindsaveslotsplus": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/bryon82/SailwindSaveSlotsPlus/releases/download/v2.2.3/SaveSlotsPlus-2.2.3.zip",
+            "name": "SaveSlotsPlus-2.2.3.zip",
+            "size": 13122
+          }
+        ],
+        "html_url": "https://github.com/bryon82/SailwindSaveSlotsPlus/releases/tag/v2.2.3",
+        "name": "v2.2.3",
+        "prerelease": false,
+        "tag": "v2.2.3"
+      }
+    },
+    "https://github.com/diamondminer99/sailwind-coop": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DiamondMiner99/sailwind-coop/releases/download/v0.7.2/SailwindCoop-v0.7.2.zip",
+            "name": "SailwindCoop-v0.7.2.zip",
+            "size": 1670670
+          }
+        ],
+        "html_url": "https://github.com/DiamondMiner99/sailwind-coop/releases/tag/v0.7.2",
+        "name": "v0.7.2",
+        "prerelease": true,
+        "tag": "v0.7.2"
+      }
+    },
+    "https://github.com/diamondminer99/sailwind-handoverhand": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DiamondMiner99/sailwind-handoverhand/releases/download/v0.1.2/SailwindHandOverHand-v0.1.2.zip",
+            "name": "SailwindHandOverHand-v0.1.2.zip",
+            "size": 75701
+          }
+        ],
+        "html_url": "https://github.com/DiamondMiner99/sailwind-handoverhand/releases/tag/v0.1.2",
+        "name": "v0.1.2",
+        "prerelease": true,
+        "tag": "v0.1.2"
+      }
+    },
+    "https://github.com/diamondminer99/sailwind-hideui": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DiamondMiner99/sailwind-hideui/releases/download/v0.1.1/SailwindHideUI-v0.1.1.zip",
+            "name": "SailwindHideUI-v0.1.1.zip",
+            "size": 13112
+          }
+        ],
+        "html_url": "https://github.com/DiamondMiner99/sailwind-hideui/releases/tag/v0.1.1",
+        "name": "v0.1.1",
+        "prerelease": true,
+        "tag": "v0.1.1"
+      }
+    },
+    "https://github.com/diamondminer99/sailwind-playermodel": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DiamondMiner99/sailwind-playermodel/releases/download/v0.2.5/SailwindPlayerModel-v0.2.5.zip",
+            "name": "SailwindPlayerModel-v0.2.5.zip",
+            "size": 288172
+          }
+        ],
+        "html_url": "https://github.com/DiamondMiner99/sailwind-playermodel/releases/tag/v0.2.5",
+        "name": "v0.2.5",
+        "prerelease": true,
+        "tag": "v0.2.5"
+      }
+    },
+    "https://github.com/diamondminer99/sailwind-richpresence": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DiamondMiner99/sailwind-richpresence/releases/download/v0.1.1/SailwindRichPresence-v0.1.1.zip",
+            "name": "SailwindRichPresence-v0.1.1.zip",
+            "size": 14876
+          }
+        ],
+        "html_url": "https://github.com/DiamondMiner99/sailwind-richpresence/releases/tag/v0.1.1",
+        "name": "v0.1.1",
+        "prerelease": true,
+        "tag": "v0.1.1"
+      }
+    },
+    "https://github.com/diamondminer99/sailwind-rigbalance": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DiamondMiner99/sailwind-rigbalance/releases/download/v0.19.1/SailwindRigBalance-v0.19.1.zip",
+            "name": "SailwindRigBalance-v0.19.1.zip",
+            "size": 85370
+          }
+        ],
+        "html_url": "https://github.com/DiamondMiner99/sailwind-rigbalance/releases/tag/v0.19.1",
+        "name": "v0.19.1",
+        "prerelease": true,
+        "tag": "v0.19.1"
+      }
+    },
+    "https://github.com/diamondminer99/sailwind-threesheets": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DiamondMiner99/sailwind-threesheets/releases/download/v0.2.2/ThreeSheets-v0.2.2.zip",
+            "name": "ThreeSheets-v0.2.2.zip",
+            "size": 27841
+          }
+        ],
+        "html_url": "https://github.com/DiamondMiner99/sailwind-threesheets/releases/tag/v0.2.2",
+        "name": "v0.2.2",
+        "prerelease": true,
+        "tag": "v0.2.2"
+      }
+    },
+    "https://github.com/dixiecapt/basecamp": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Dixiecapt/BaseCamp/releases/download/v0.1.4-beta/BaseCamp-0.1.4-thunderstore.zip",
+            "name": "BaseCamp-0.1.4-thunderstore.zip",
+            "size": 400443
+          },
+          {
+            "download_url": "https://github.com/Dixiecapt/BaseCamp/releases/download/v0.1.4-beta/BaseCamp-0.1.4.zip",
+            "name": "BaseCamp-0.1.4.zip",
+            "size": 343583
+          }
+        ],
+        "html_url": "https://github.com/Dixiecapt/BaseCamp/releases/tag/v0.1.4-beta",
+        "name": "Base Camp 0.1.4 (beta)",
+        "prerelease": false,
+        "tag": "v0.1.4-beta"
+      }
+    },
+    "https://github.com/dixiecapt/better-stoves": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Dixiecapt/Better-Stoves/releases/download/v1.0.20/BetterStoves-1.0.20.zip",
+            "name": "BetterStoves-1.0.20.zip",
+            "size": 4213203
+          },
+          {
+            "download_url": "https://github.com/Dixiecapt/Better-Stoves/releases/download/v1.0.20/BetterStoves-1.0.20-thunderstore.zip",
+            "name": "BetterStoves-1.0.20-thunderstore.zip",
+            "size": 13654882
+          }
+        ],
+        "html_url": "https://github.com/Dixiecapt/Better-Stoves/releases/tag/v1.0.20",
+        "name": "Better Stoves 1.0.20",
+        "prerelease": false,
+        "tag": "v1.0.20"
+      }
+    },
+    "https://github.com/dixiecapt/dangerous-waters": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Dixiecapt/Dangerous-Waters/releases/download/0.1.3/DangerousWaters-0.1.3.zip",
+            "name": "DangerousWaters-0.1.3.zip",
+            "size": 263509251
+          }
+        ],
+        "html_url": "https://github.com/Dixiecapt/Dangerous-Waters/releases/tag/0.1.3",
+        "name": "Dangerous Waters 0.1.3",
+        "prerelease": false,
+        "tag": "0.1.3"
+      }
+    },
+    "https://github.com/dixiecapt/furstmate": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Dixiecapt/FurstMate/releases/download/v0.9.8-beta/FurstMate-0.9.8-thunderstore.zip",
+            "name": "FurstMate-0.9.8-thunderstore.zip",
+            "size": 42767682
+          },
+          {
+            "download_url": "https://github.com/Dixiecapt/FurstMate/releases/download/v0.9.8-beta/FurstMate-0.9.8.zip",
+            "name": "FurstMate-0.9.8.zip",
+            "size": 42661101
+          }
+        ],
+        "html_url": "https://github.com/Dixiecapt/FurstMate/releases/tag/v0.9.8-beta",
+        "name": "FurstMate 0.9.8 (beta)",
+        "prerelease": false,
+        "tag": "v0.9.8-beta"
+      }
+    },
+    "https://github.com/dixiecapt/merchant-landholdings": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Dixiecapt/Merchant-Landholdings/releases/download/v0.37.12-beta/MerchantLandholdings-0.37.12-thunderstore.zip",
+            "name": "MerchantLandholdings-0.37.12-thunderstore.zip",
+            "size": 42787131
+          },
+          {
+            "download_url": "https://github.com/Dixiecapt/Merchant-Landholdings/releases/download/v0.37.12-beta/MerchantLandholdings-0.37.12.zip",
+            "name": "MerchantLandholdings-0.37.12.zip",
+            "size": 42709349
+          }
+        ],
+        "html_url": "https://github.com/Dixiecapt/Merchant-Landholdings/releases/tag/v0.37.12-beta",
+        "name": "Merchant Landholdings 0.37.12 (beta)",
+        "prerelease": false,
+        "tag": "v0.37.12-beta"
+      }
+    },
+    "https://github.com/dixiecapt/oasis-trading-company": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Dixiecapt/Oasis-Trading-Company/releases/download/Oasis_Trading_Company_1.4.8/OasisTradingCompanyEstates-1.4.8-thunderstore.zip",
+            "name": "OasisTradingCompanyEstates-1.4.8-thunderstore.zip",
+            "size": 108869
+          },
+          {
+            "download_url": "https://github.com/Dixiecapt/Oasis-Trading-Company/releases/download/Oasis_Trading_Company_1.4.8/OasisTradingCompanyEstates-1.4.8.zip",
+            "name": "OasisTradingCompanyEstates-1.4.8.zip",
+            "size": 46533
+          }
+        ],
+        "html_url": "https://github.com/Dixiecapt/Oasis-Trading-Company/releases/tag/Oasis_Trading_Company_1.4.8",
+        "name": "OasisTradingCompanyEstates-1.4.8",
+        "prerelease": false,
+        "tag": "Oasis_Trading_Company_1.4.8"
+      }
+    },
+    "https://github.com/dixiecapt/sailwind-instrumentdisplay-mod": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Dixiecapt/Sailwind-InstrumentDisplay-MOD/releases/download/Instrument-Display_v3.0.2/InstrumentDisplay_3.0.2.zip",
+            "name": "InstrumentDisplay_3.0.2.zip",
+            "size": 164338
+          }
+        ],
+        "html_url": "https://github.com/Dixiecapt/Sailwind-InstrumentDisplay-MOD/releases/tag/Instrument-Display_v3.0.2",
+        "name": "Instrument Display v3.0.2",
+        "prerelease": false,
+        "tag": "Instrument-Display_v3.0.2"
+      }
+    },
+    "https://github.com/dixiecapt/tamarack-island": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Dixiecapt/Tamarack-Island/releases/download/v0.22.21-beta/TamarackIslandAndDalkeyReef-0.22.21-thunderstore.zip",
+            "name": "TamarackIslandAndDalkeyReef-0.22.21-thunderstore.zip",
+            "size": 36297532
+          },
+          {
+            "download_url": "https://github.com/Dixiecapt/Tamarack-Island/releases/download/v0.22.21-beta/TamarackIslandAndDalkeyReef-0.22.21.zip",
+            "name": "TamarackIslandAndDalkeyReef-0.22.21.zip",
+            "size": 36218657
+          }
+        ],
+        "html_url": "https://github.com/Dixiecapt/Tamarack-Island/releases/tag/v0.22.21-beta",
+        "name": "Tamarack Island & Dalkey Reef 0.22.21 (beta)",
+        "prerelease": false,
+        "tag": "v0.22.21-beta"
+      }
+    },
+    "https://github.com/dixiecapt/vittles": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Dixiecapt/Vittles/releases/download/v1.0.78-beta/Vittles-1.0.78.zip",
+            "name": "Vittles-1.0.78.zip",
+            "size": 8257383
+          },
+          {
+            "download_url": "https://github.com/Dixiecapt/Vittles/releases/download/v1.0.78-beta/Vittles-1.0.78-thunderstore.zip",
+            "name": "Vittles-1.0.78-thunderstore.zip",
+            "size": 17362760
+          }
+        ],
+        "html_url": "https://github.com/Dixiecapt/Vittles/releases/tag/v1.0.78-beta",
+        "name": "Vittles 1.0.78 (beta)",
+        "prerelease": false,
+        "tag": "v1.0.78-beta"
+      }
+    },
+    "https://github.com/dogeggz01/alternativeoceancolor": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DogEggz01/AlternativeOceanColor/releases/download/1.2.2/AlternativeOceanColor-1.2.2.zip",
+            "name": "AlternativeOceanColor-1.2.2.zip",
+            "size": 10232
+          }
+        ],
+        "html_url": "https://github.com/DogEggz01/AlternativeOceanColor/releases/tag/1.2.2",
+        "name": "Alternative Ocean Color 1.2.2",
+        "prerelease": false,
+        "tag": "1.2.2"
+      }
+    },
+    "https://github.com/dogeggz01/betterstorm": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DogEggz01/BetterStorm/releases/download/1.2.5/BetterStorm-1.2.5.zip",
+            "name": "BetterStorm-1.2.5.zip",
+            "size": 89567
+          }
+        ],
+        "html_url": "https://github.com/DogEggz01/BetterStorm/releases/tag/1.2.5",
+        "name": "Better Storm 1.2.5",
+        "prerelease": false,
+        "tag": "1.2.5"
+      }
+    },
+    "https://github.com/dogeggz01/bettertradebook": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DogEggz01/BetterTradeBook/releases/download/1.0.1/BetterTradeBook-1.0.1.zip",
+            "name": "BetterTradeBook-1.0.1.zip",
+            "size": 26718
+          }
+        ],
+        "html_url": "https://github.com/DogEggz01/BetterTradeBook/releases/tag/1.0.1",
+        "name": "Better Tradebook",
+        "prerelease": false,
+        "tag": "1.0.1"
+      }
+    },
+    "https://github.com/dogeggz01/bucketpourfurther": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DogEggz01/BucketPourFurther/releases/download/1.0.0/BucketPourFurther.dll",
+            "name": "BucketPourFurther.dll",
+            "size": 7168
+          }
+        ],
+        "html_url": "https://github.com/DogEggz01/BucketPourFurther/releases/tag/1.0.0",
+        "name": "Bucket Pour Further 1.0.0",
+        "prerelease": false,
+        "tag": "1.0.0"
+      }
+    },
+    "https://github.com/dogeggz01/chaoticwind": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DogEggz01/ChaoticWind/releases/download/1.4.4/ChaoticWind-1.4.4.zip",
+            "name": "ChaoticWind-1.4.4.zip",
+            "size": 11441
+          }
+        ],
+        "html_url": "https://github.com/DogEggz01/ChaoticWind/releases/tag/1.4.4",
+        "name": "ChaoticWind 1.4.4",
+        "prerelease": false,
+        "tag": "1.4.4"
+      }
+    },
+    "https://github.com/dogeggz01/economyoverhaul": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DogEggz01/EconomyOverhaul/releases/download/1.2.4/EconomyOverhaul-1.2.4.zip",
+            "name": "EconomyOverhaul-1.2.4.zip",
+            "size": 934007
+          }
+        ],
+        "html_url": "https://github.com/DogEggz01/EconomyOverhaul/releases/tag/1.2.4",
+        "name": "Economic Overhaul 1.2.4",
+        "prerelease": false,
+        "tag": "1.2.4"
+      }
+    },
+    "https://github.com/dogeggz01/freecameraandwatercollision": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DogEggz01/FreeCameraAndWaterCollision/releases/download/1.4.3/FreeCameraAndCollision-1.4.3.zip",
+            "name": "FreeCameraAndCollision-1.4.3.zip",
+            "size": 35460
+          }
+        ],
+        "html_url": "https://github.com/DogEggz01/FreeCameraAndWaterCollision/releases/tag/1.4.3",
+        "name": "Free Camera and Water Collision 1.4.3",
+        "prerelease": false,
+        "tag": "1.4.3"
+      }
+    },
+    "https://github.com/dogeggz01/hercules-throw": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DogEggz01/Hercules-Throw/releases/download/0.2.0/HerculesThrow-0.2.0.zip",
+            "name": "HerculesThrow-0.2.0.zip",
+            "size": 4127
+          }
+        ],
+        "html_url": "https://github.com/DogEggz01/Hercules-Throw/releases/tag/0.2.0",
+        "name": "0.2.0",
+        "prerelease": false,
+        "tag": "0.2.0"
+      }
+    },
+    "https://github.com/dogeggz01/mooringlinefix": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DogEggz01/MooringLineFix/releases/download/1.0.1/MooringLineFix-1.0.1.zip",
+            "name": "MooringLineFix-1.0.1.zip",
+            "size": 5664
+          }
+        ],
+        "html_url": "https://github.com/DogEggz01/MooringLineFix/releases/tag/1.0.1",
+        "name": "1.0.1",
+        "prerelease": false,
+        "tag": "1.0.1"
+      }
+    },
+    "https://github.com/dogeggz01/moredreams": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DogEggz01/MoreDreams/releases/download/1.0.0/MoreDreams-1.0.0.zip",
+            "name": "MoreDreams-1.0.0.zip",
+            "size": 9516
+          }
+        ],
+        "html_url": "https://github.com/DogEggz01/MoreDreams/releases/tag/1.0.0",
+        "name": "More Dreams 1.0.0",
+        "prerelease": false,
+        "tag": "1.0.0"
+      }
+    },
+    "https://github.com/dogeggz01/playerheightandweight": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DogEggz01/PlayerheightandWeight/releases/download/1.0.1/PlayerHeightandWeight-1.0.1.zip",
+            "name": "PlayerHeightandWeight-1.0.1.zip",
+            "size": 11120
+          }
+        ],
+        "html_url": "https://github.com/DogEggz01/PlayerheightandWeight/releases/tag/1.0.1",
+        "name": "1.0.1",
+        "prerelease": false,
+        "tag": "1.0.1"
+      }
+    },
+    "https://github.com/dogeggz01/postalexpansion": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DogEggz01/PostalExpansion/releases/download/1.1.6/PostalExpansion-1.1.6.zip",
+            "name": "PostalExpansion-1.1.6.zip",
+            "size": 778685
+          }
+        ],
+        "html_url": "https://github.com/DogEggz01/PostalExpansion/releases/tag/1.1.6",
+        "name": "Postal Expansion 1.1.6",
+        "prerelease": false,
+        "tag": "1.1.6"
+      }
+    },
+    "https://github.com/dogeggz01/powerfuloar": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DogEggz01/PowerfulOar/releases/download/1.1.5/PowerfulOar-1.1.5.zip",
+            "name": "PowerfulOar-1.1.5.zip",
+            "size": 27553
+          }
+        ],
+        "html_url": "https://github.com/DogEggz01/PowerfulOar/releases/tag/1.1.5",
+        "name": "Powerful Oar 1.1.5",
+        "prerelease": false,
+        "tag": "1.1.5"
+      }
+    },
+    "https://github.com/dogeggz01/propeller": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DogEggz01/Propeller/releases/download/1.2.4/Propeller-1.2.4.zip",
+            "name": "Propeller-1.2.4.zip",
+            "size": 4634591
+          }
+        ],
+        "html_url": "https://github.com/DogEggz01/Propeller/releases/tag/1.2.4",
+        "name": "Propeller 1.2.4",
+        "prerelease": false,
+        "tag": "1.2.4"
+      }
+    },
+    "https://github.com/dogeggz01/sail-rebalance": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DogEggz01/Sail-Rebalance/releases/download/1.2.1/SailRebalance-1.2.1.zip",
+            "name": "SailRebalance-1.2.1.zip",
+            "size": 24649
+          }
+        ],
+        "html_url": "https://github.com/DogEggz01/Sail-Rebalance/releases/tag/1.2.1",
+        "name": "Sail Rebalance 1.2.1",
+        "prerelease": false,
+        "tag": "1.2.1"
+      }
+    },
+    "https://github.com/dogeggz01/settingmenufix": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DogEggz01/SettingMenuFix/releases/download/1.1.0/SettingMenuFix-1.1.0.zip",
+            "name": "SettingMenuFix-1.1.0.zip",
+            "size": 20167
+          }
+        ],
+        "html_url": "https://github.com/DogEggz01/SettingMenuFix/releases/tag/1.1.0",
+        "name": "1.1.0",
+        "prerelease": false,
+        "tag": "1.1.0"
+      }
+    },
+    "https://github.com/dogeggz01/shipwrighttransportation": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DogEggz01/ShipwrightTransportation/releases/download/0.2.2/ShipwrightAndTransport-0.2.2.zip",
+            "name": "ShipwrightAndTransport-0.2.2.zip",
+            "size": 3782149
+          }
+        ],
+        "html_url": "https://github.com/DogEggz01/ShipwrightTransportation/releases/tag/0.2.2",
+        "name": "0.2.2",
+        "prerelease": false,
+        "tag": "0.2.2"
+      }
+    },
+    "https://github.com/dogeggz01/swappablestaysail": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DogEggz01/SwappableStaysail/releases/download/1.2.4/SwappableStaysail-1.2.4.zip",
+            "name": "SwappableStaysail-1.2.4.zip",
+            "size": 41131
+          }
+        ],
+        "html_url": "https://github.com/DogEggz01/SwappableStaysail/releases/tag/1.2.4",
+        "name": "Swappable Staysail 1.2.4",
+        "prerelease": false,
+        "tag": "1.2.4"
+      }
+    },
+    "https://github.com/dogeggz01/tentandplank": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DogEggz01/Tentandplank/releases/download/1.1.9/TentandPlank-1.1.9.zip",
+            "name": "TentandPlank-1.1.9.zip",
+            "size": 320600
+          }
+        ],
+        "html_url": "https://github.com/DogEggz01/Tentandplank/releases/tag/1.1.9",
+        "name": "Tent and plank 1.1.9",
+        "prerelease": false,
+        "tag": "1.1.9"
+      }
+    },
+    "https://github.com/dogeggz01/tobaccopotandcigar": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DogEggz01/TobaccoPotAndCigar/releases/download/1.2.8/TobaccoPotAndCigar-1.2.8.zip",
+            "name": "TobaccoPotAndCigar-1.2.8.zip",
+            "size": 23608032
+          }
+        ],
+        "html_url": "https://github.com/DogEggz01/TobaccoPotAndCigar/releases/tag/1.2.8",
+        "name": "1.2.8",
+        "prerelease": false,
+        "tag": "1.2.8"
+      }
+    },
+    "https://github.com/dogeggz01/unlimitedhammer": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DogEggz01/UnlimitedHammer/releases/download/1.0.3/UnlimitedHammer-1.0.3.zip",
+            "name": "UnlimitedHammer-1.0.3.zip",
+            "size": 5052
+          }
+        ],
+        "html_url": "https://github.com/DogEggz01/UnlimitedHammer/releases/tag/1.0.3",
+        "name": "UnlimitedHammer 1.0.3",
+        "prerelease": false,
+        "tag": "1.0.3"
+      }
+    },
+    "https://github.com/dogeggz01/unstayedjunksailmast": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DogEggz01/UnstayedJunkSailMast/releases/download/1.2.10/UnstayedJunkSailMast-1.2.10.zip",
+            "name": "UnstayedJunkSailMast-1.2.10.zip",
+            "size": 3728670
+          }
+        ],
+        "html_url": "https://github.com/DogEggz01/UnstayedJunkSailMast/releases/tag/1.2.10",
+        "name": "1.2.10",
+        "prerelease": false,
+        "tag": "1.2.10"
+      }
+    },
+    "https://github.com/dogeggz01/windtotem": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/DogEggz01/WindTotem/releases/download/1.0.6/WindTotem-1.0.6.zip",
+            "name": "WindTotem-1.0.6.zip",
+            "size": 2244711
+          }
+        ],
+        "html_url": "https://github.com/DogEggz01/WindTotem/releases/tag/1.0.6",
+        "name": "Wind Totem 1.0.6",
+        "prerelease": false,
+        "tag": "1.0.6"
+      }
+    },
+    "https://github.com/exocetc3i/sailwind_customitemspawner": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/ExocetC3i/Sailwind_CustomItemSpawner/releases/download/v1.2.0/CustomItemSpawner.zip",
+            "name": "CustomItemSpawner.zip",
+            "size": 8012
+          }
+        ],
+        "html_url": "https://github.com/ExocetC3i/Sailwind_CustomItemSpawner/releases/tag/v1.2.0",
+        "name": "Sailwind Custom Item Spawner v1.2.0",
+        "prerelease": false,
+        "tag": "v1.2.0"
+      }
+    },
+    "https://github.com/exocetc3i/sailwind_pushtotoggleinputs": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/ExocetC3i/Sailwind_PushToToggleInputs/releases/download/v1.0.1/Sailwind_PushToToggleInputs.zip",
+            "name": "Sailwind_PushToToggleInputs.zip",
+            "size": 7365
+          }
+        ],
+        "html_url": "https://github.com/ExocetC3i/Sailwind_PushToToggleInputs/releases/tag/v1.0.1",
+        "name": "Sailwind Push-to-Toggle Inputs v1.0.1",
+        "prerelease": false,
+        "tag": "v1.0.1"
+      }
+    },
+    "https://github.com/exocetc3i/sailwind_soundeffectvolumelimiter": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/ExocetC3i/Sailwind_SoundEffectVolumeLimiter/releases/download/v1.0.2/SoundEffectVolumeLimiter.zip",
+            "name": "SoundEffectVolumeLimiter.zip",
+            "size": 7277
+          }
+        ],
+        "html_url": "https://github.com/ExocetC3i/Sailwind_SoundEffectVolumeLimiter/releases/tag/v1.0.2",
+        "name": "Sailwind Sound Effect Volume Limiter v1.0.2",
+        "prerelease": false,
+        "tag": "v1.0.2"
+      }
+    },
+    "https://github.com/exocetc3i/sailwind_waterintakemodifier": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/ExocetC3i/Sailwind_WaterIntakeModifier/releases/download/1.0.0/WaterIntakePatch.zip",
+            "name": "WaterIntakePatch.zip",
+            "size": 3455
+          }
+        ],
+        "html_url": "https://github.com/ExocetC3i/Sailwind_WaterIntakeModifier/releases/tag/1.0.0",
+        "name": "Water Intake Modifier v1.0.0",
+        "prerelease": false,
+        "tag": "1.0.0"
+      }
+    },
+    "https://github.com/exocetc3i/virtualcrew_captainsetswatches": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/ExocetC3i/VirtualCrew_CaptainSetsWatches/releases/download/v1.0.4/RemoveFirstOfficerRequirement.zip",
+            "name": "RemoveFirstOfficerRequirement.zip",
+            "size": 3701
+          }
+        ],
+        "html_url": "https://github.com/ExocetC3i/VirtualCrew_CaptainSetsWatches/releases/tag/v1.0.4",
+        "name": "Captain Can Set Virtual Crew Watches v1.0.4",
+        "prerelease": false,
+        "tag": "v1.0.4"
+      }
+    },
+    "https://github.com/fluffyjesus/breathing-lateens": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/FluffyJesus/Breathing-lateens/releases/download/1.0.2/BreathingLateens.zip",
+            "name": "BreathingLateens.zip",
+            "size": 59648
+          }
+        ],
+        "html_url": "https://github.com/FluffyJesus/Breathing-lateens/releases/tag/1.0.2",
+        "name": "Breathing Lateens v1.0.2",
+        "prerelease": false,
+        "tag": "1.0.2"
+      }
+    },
+    "https://github.com/fluffyjesus/gloriana-dinghy": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/FluffyJesus/Gloriana-Dinghy/releases/download/1.0/OldChronianDinghy.zip",
+            "name": "OldChronianDinghy.zip",
+            "size": 19376
+          }
+        ],
+        "html_url": "https://github.com/FluffyJesus/Gloriana-Dinghy/releases/tag/1.0",
+        "name": "Old Chronian Dinghy 1.0",
+        "prerelease": false,
+        "tag": "1.0"
+      }
+    },
+    "https://github.com/fluffyjesus/hanging-hammocks": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/FluffyJesus/Hanging-Hammocks/releases/download/1.2.1/HangingHammock.zip",
+            "name": "HangingHammock.zip",
+            "size": 40931
+          }
+        ],
+        "html_url": "https://github.com/FluffyJesus/Hanging-Hammocks/releases/tag/1.2.1",
+        "name": "Hanging Hammocks 1.2.1",
+        "prerelease": false,
+        "tag": "1.2.1"
+      }
+    },
+    "https://github.com/fluffyjesus/hatchtarp": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/FluffyJesus/HatchTarp/releases/download/1.0.0/HatchTarp.zip",
+            "name": "HatchTarp.zip",
+            "size": 34132
+          }
+        ],
+        "html_url": "https://github.com/FluffyJesus/HatchTarp/releases/tag/1.0.0",
+        "name": "HatchTarp 1.0.0",
+        "prerelease": false,
+        "tag": "1.0.0"
+      }
+    },
+    "https://github.com/fluffyjesus/sail-customization": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/FluffyJesus/Sail-Customization/releases/download/1.2.2/SailEmblems.zip",
+            "name": "SailEmblems.zip",
+            "size": 1376528
+          }
+        ],
+        "html_url": "https://github.com/FluffyJesus/Sail-Customization/releases/tag/1.2.2",
+        "name": "Sail Customization 1.2.2",
+        "prerelease": false,
+        "tag": "1.2.2"
+      }
+    },
+    "https://github.com/fluffyjesus/sail-damage": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/FluffyJesus/Sail-Damage/releases/download/1.0.6/SailDamage.zip",
+            "name": "SailDamage.zip",
+            "size": 273833
+          }
+        ],
+        "html_url": "https://github.com/FluffyJesus/Sail-Damage/releases/tag/1.0.6",
+        "name": "Sail Damage 1.0.6",
+        "prerelease": false,
+        "tag": "1.0.6"
+      }
+    },
+    "https://github.com/fluffyjesus/san_juan": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/FluffyJesus/San_Juan/releases/download/1.1.1/SanJuanShip.zip",
+            "name": "SanJuanShip.zip",
+            "size": 20240485
+          }
+        ],
+        "html_url": "https://github.com/FluffyJesus/San_Juan/releases/tag/1.1.1",
+        "name": "San Juan v1.1.1",
+        "prerelease": false,
+        "tag": "1.1.1"
+      }
+    },
+    "https://github.com/fluffyjesus/studding-sails": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/FluffyJesus/Studding-Sails/releases/download/1.4.1/StuddingSails.zip",
+            "name": "StuddingSails.zip",
+            "size": 52014
+          }
+        ],
+        "html_url": "https://github.com/FluffyJesus/Studding-Sails/releases/tag/1.4.1",
+        "name": "Studding Sails 1.4.1",
+        "prerelease": false,
+        "tag": "1.4.1"
+      }
+    },
+    "https://github.com/fluffyjesus/terra_incognita": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/FluffyJesus/Terra_Incognita/releases/download/0.1.2/TerraIncognita.zip",
+            "name": "TerraIncognita.zip",
+            "size": 72019259
+          }
+        ],
+        "html_url": "https://github.com/FluffyJesus/Terra_Incognita/releases/tag/0.1.2",
+        "name": "Terra Incognita 0.1.2",
+        "prerelease": false,
+        "tag": "0.1.2"
+      }
+    },
+    "https://github.com/fluffyjesus/topsail-crossyards": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/FluffyJesus/Topsail-Crossyards/releases/download/1.0.7/TopsailCrossyards.zip",
+            "name": "TopsailCrossyards.zip",
+            "size": 25132
+          }
+        ],
+        "html_url": "https://github.com/FluffyJesus/Topsail-Crossyards/releases/tag/1.0.7",
+        "name": "Topsail Crossyards 1.0.7",
+        "prerelease": false,
+        "tag": "1.0.7"
+      }
+    },
+    "https://github.com/foxyv/dizzy_sailwind_fixes": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/foxyv/dizzy_sailwind_fixes/releases/download/v0.3.11/Dizzy.Fixes-0.3.11.zip",
+            "name": "Dizzy.Fixes-0.3.11.zip",
+            "size": 49530
+          }
+        ],
+        "html_url": "https://github.com/foxyv/dizzy_sailwind_fixes/releases/tag/v0.3.11",
+        "name": "Dizzy Sailwind Fixes 0.3.11",
+        "prerelease": false,
+        "tag": "v0.3.11"
+      }
+    },
+    "https://github.com/foxyv/dizzy_sailwind_mods": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/foxyv/dizzy_sailwind_mods/releases/download/v0.3.3/Dizzy.Gamma-0.3.3.zip",
+            "name": "Dizzy.Gamma-0.3.3.zip",
+            "size": 9352
+          }
+        ],
+        "html_url": "https://github.com/foxyv/dizzy_sailwind_mods/releases/tag/v0.3.3",
+        "name": "Dizzy Gamma 0.3.3",
+        "prerelease": false,
+        "tag": "v0.3.3"
+      }
+    },
+    "https://github.com/foxyv/dizzyclothesline": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/foxyv/DizzyClothesline/releases/download/v0.3.22/Dizzy.Clothesline-0.3.22.zip",
+            "name": "Dizzy.Clothesline-0.3.22.zip",
+            "size": 45405
+          }
+        ],
+        "html_url": "https://github.com/foxyv/DizzyClothesline/releases/tag/v0.3.22",
+        "name": "Dizzy Clothesline 0.3.22",
+        "prerelease": false,
+        "tag": "v0.3.22"
+      }
+    },
+    "https://github.com/foxyv/dizzyfirewoodbundle": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/foxyv/DizzyFirewoodBundle/releases/download/v0.15.9/Dizzy.FirewoodBundle-0.15.9.zip",
+            "name": "Dizzy.FirewoodBundle-0.15.9.zip",
+            "size": 92262
+          }
+        ],
+        "html_url": "https://github.com/foxyv/DizzyFirewoodBundle/releases/tag/v0.15.9",
+        "name": "Dizzy Bundle Up 0.15.9",
+        "prerelease": false,
+        "tag": "v0.15.9"
+      }
+    },
+    "https://github.com/foxyv/dizzywinchchooser": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/foxyv/DizzyWinchChooser/releases/download/v0.1.2/Dizzy.WinchChooser-0.1.2.zip",
+            "name": "Dizzy.WinchChooser-0.1.2.zip",
+            "size": 18229
+          }
+        ],
+        "html_url": "https://github.com/foxyv/DizzyWinchChooser/releases/tag/v0.1.2",
+        "name": "Dizzy Winch Chooser 0.1.2",
+        "prerelease": false,
+        "tag": "v0.1.2"
+      }
+    },
+    "https://github.com/foxyv/hammernudge": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/foxyv/HammerNudge/releases/download/v0.1.8/Dizzy.Nudge-0.1.8.zip",
+            "name": "Dizzy.Nudge-0.1.8.zip",
+            "size": 13419
+          }
+        ],
+        "html_url": "https://github.com/foxyv/HammerNudge/releases/tag/v0.1.8",
+        "name": "v0.1.8",
+        "prerelease": false,
+        "tag": "v0.1.8"
+      }
+    },
+    "https://github.com/foxyv/sailwindconsole-dizzyfork": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/foxyv/SailwindConsole-DizzyFork/releases/download/v1.1.1/SailwindConsole.zip",
+            "name": "SailwindConsole.zip",
+            "size": 23556
+          }
+        ],
+        "html_url": "https://github.com/foxyv/SailwindConsole-DizzyFork/releases/tag/v1.1.1",
+        "name": "SailwindConsole 1.1.1",
+        "prerelease": false,
+        "tag": "v1.1.1"
+      }
+    },
+    "https://github.com/g1llez/sailwind-islandtime": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/g1llez/sailwind-islandtime/releases/download/v1.0.0/IslandTime_v1.0.0.zip",
+            "name": "IslandTime_v1.0.0.zip",
+            "size": 3636
+          }
+        ],
+        "html_url": "https://github.com/g1llez/sailwind-islandtime/releases/tag/v1.0.0",
+        "name": "Initial release",
+        "prerelease": false,
+        "tag": "v1.0.0"
+      }
+    },
+    "https://github.com/gilanranger/greatlakessailwind": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/GilanRanger/GreatLakesSailwind/releases/download/0.3.0/GreatLakes-0.3.0.zip",
+            "name": "GreatLakes-0.3.0.zip",
+            "size": 19879734
+          }
+        ],
+        "html_url": "https://github.com/GilanRanger/GreatLakesSailwind/releases/tag/0.3.0",
+        "name": "0.3.0",
+        "prerelease": false,
+        "tag": "0.3.0"
+      }
+    },
+    "https://github.com/jakeinaboat/sailwindcargocontroller": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/JakeInABoat/SailwindCargoController/releases/download/v0.3.1/CargoController-v0.3.1-UMM.zip",
+            "name": "CargoController-v0.3.1-UMM.zip",
+            "size": 7628
+          },
+          {
+            "download_url": "https://github.com/JakeInABoat/SailwindCargoController/releases/download/v0.3.1/CargoController-v0.3.1-BepInEx.zip",
+            "name": "CargoController-v0.3.1-BepInEx.zip",
+            "size": 8025
+          }
+        ],
+        "html_url": "https://github.com/JakeInABoat/SailwindCargoController/releases/tag/v0.3.1",
+        "name": "CargoController v0.3.1",
+        "prerelease": false,
+        "tag": "v0.3.1"
+      }
+    },
+    "https://github.com/johngilb/goodtiming": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/JohnGilb/GoodTiming/releases/download/1.0.0/GoodTiming.dll",
+            "name": "GoodTiming.dll",
+            "size": 10240
+          }
+        ],
+        "html_url": "https://github.com/JohnGilb/GoodTiming/releases/tag/1.0.0",
+        "name": "1.0.0",
+        "prerelease": false,
+        "tag": "1.0.0"
+      }
+    },
+    "https://github.com/johngilb/sailwindfixes": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/JohnGilb/SailwindFixes/releases/download/1.0.0/ZorkFixes.dll",
+            "name": "ZorkFixes.dll",
+            "size": 6144
+          }
+        ],
+        "html_url": "https://github.com/JohnGilb/SailwindFixes/releases/tag/1.0.0",
+        "name": "1.0.0",
+        "prerelease": false,
+        "tag": "1.0.0"
+      }
+    },
+    "https://github.com/johngilb/sailwindphysicstuning": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/JohnGilb/SailwindPhysicsTuning/releases/download/1.0.0/PhysicsTuning.dll",
+            "name": "PhysicsTuning.dll",
+            "size": 17920
+          }
+        ],
+        "html_url": "https://github.com/JohnGilb/SailwindPhysicsTuning/releases/tag/1.0.0",
+        "name": "1.0.0",
+        "prerelease": false,
+        "tag": "1.0.0"
+      }
+    },
+    "https://github.com/johngilb/sailwindvirtualcrew": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/JohnGilb/SailwindVirtualCrew/releases/download/0.3.2/SailwindVirtualCrew.zip",
+            "name": "SailwindVirtualCrew.zip",
+            "size": 4049746
+          }
+        ],
+        "html_url": "https://github.com/JohnGilb/SailwindVirtualCrew/releases/tag/0.3.2",
+        "name": "0.3.2",
+        "prerelease": false,
+        "tag": "0.3.2"
+      }
+    },
+    "https://github.com/kaelkacz/sail-master": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/KaelKacz/sail-master/releases/download/1.2/SailMaster-1.2.zip",
+            "name": "SailMaster-1.2.zip",
+            "size": 299437
+          }
+        ],
+        "html_url": "https://github.com/KaelKacz/sail-master/releases/tag/1.2",
+        "name": "SailMaster-1.2",
+        "prerelease": false,
+        "tag": "1.2"
+      }
+    },
+    "https://github.com/keevidev/sailwinddefthands": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/KeeviDev/SailwindDeftHands/releases/download/v2.0.0/DeftHands-2.0.0.zip",
+            "name": "DeftHands-2.0.0.zip",
+            "size": 70916
+          }
+        ],
+        "html_url": "https://github.com/KeeviDev/SailwindDeftHands/releases/tag/v2.0.0",
+        "name": "Deft Hands 2.0.0",
+        "prerelease": false,
+        "tag": "v2.0.0"
+      }
+    },
+    "https://github.com/keevidev/sailwindkeevifixes": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/KeeviDev/SailwindKeeviFixes/releases/download/v1.2.0/KeeviFixes-1.2.0.zip",
+            "name": "KeeviFixes-1.2.0.zip",
+            "size": 80672
+          }
+        ],
+        "html_url": "https://github.com/KeeviDev/SailwindKeeviFixes/releases/tag/v1.2.0",
+        "name": "Keevi Fixes 1.2.0",
+        "prerelease": false,
+        "tag": "v1.2.0"
+      }
+    },
+    "https://github.com/keevidev/sailwindperformancetweaks": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/KeeviDev/SailwindPerformanceTweaks/releases/download/v1.1.0/PerformanceTweaks-1.1.0.zip",
+            "name": "PerformanceTweaks-1.1.0.zip",
+            "size": 19101
+          }
+        ],
+        "html_url": "https://github.com/KeeviDev/SailwindPerformanceTweaks/releases/tag/v1.1.0",
+        "name": "Performance Tweaks 1.1.0",
+        "prerelease": false,
+        "tag": "v1.1.0"
+      }
+    },
+    "https://github.com/kemylar/kemyfurnituremod": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Kemylar/KemyFurnitureMod/releases/download/v1.7.2/KemyFurnitureModv.1.7.2.zip",
+            "name": "KemyFurnitureModv.1.7.2.zip",
+            "size": 17171822
+          }
+        ],
+        "html_url": "https://github.com/Kemylar/KemyFurnitureMod/releases/tag/v1.7.2",
+        "name": "V1.7.2 - Hotfix",
+        "prerelease": false,
+        "tag": "v1.7.2"
+      }
+    },
+    "https://github.com/kemylar/kemynavigationtools": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Kemylar/KemyNavigationTools/releases/download/v1.2.2/KemyNavigationToolsv1.2.2.zip",
+            "name": "KemyNavigationToolsv1.2.2.zip",
+            "size": 3165325
+          }
+        ],
+        "html_url": "https://github.com/Kemylar/KemyNavigationTools/releases/tag/v1.2.2",
+        "name": "V1.2.2",
+        "prerelease": false,
+        "tag": "v1.2.2"
+      }
+    },
+    "https://github.com/kemylar/sailwindwaterpushrestored": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Kemylar/SailwindWaterPushRestored/releases/download/v1.0.2/SailwindWaterPushRestored.dll",
+            "name": "SailwindWaterPushRestored.dll",
+            "size": 7168
+          }
+        ],
+        "html_url": "https://github.com/Kemylar/SailwindWaterPushRestored/releases/tag/v1.0.2",
+        "name": "v1.0.2",
+        "prerelease": false,
+        "tag": "v1.0.2"
+      }
+    },
+    "https://github.com/kingcam77/realistic-skies": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/KingCam77/Realistic-Skies/releases/download/V2.3.0/RealisticSkies.zip",
+            "name": "RealisticSkies.zip",
+            "size": 87227078
+          }
+        ],
+        "html_url": "https://github.com/KingCam77/Realistic-Skies/releases/tag/V2.3.0",
+        "name": "V2.3.0",
+        "prerelease": false,
+        "tag": "V2.3.0"
+      }
+    },
+    "https://github.com/nandbrew/allsailsallshipyards": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/AllSailsAllShipyards/releases/download/v1.1.0/AllSailsAllShipyards.dll",
+            "name": "AllSailsAllShipyards.dll",
+            "size": 13824
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/AllSailsAllShipyards/releases/tag/v1.1.0",
+        "name": "AllSailsAllShipyards v1.1.0",
+        "prerelease": false,
+        "tag": "v1.1.0"
+      }
+    },
+    "https://github.com/nandbrew/anchorimprovements": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/AnchorImprovements/releases/download/v2.0.1/AnchorImprovements.dll",
+            "name": "AnchorImprovements.dll",
+            "size": 12800
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/AnchorImprovements/releases/tag/v2.0.1",
+        "name": "Anchor Improvements v2.0.1",
+        "prerelease": false,
+        "tag": "v2.0.1"
+      }
+    },
+    "https://github.com/nandbrew/bettertables": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/BetterTables/releases/download/v0.1.0/BetterTables_010.zip",
+            "name": "BetterTables_010.zip",
+            "size": 1571236
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/BetterTables/releases/tag/v0.1.0",
+        "name": "Better Tables Alpha v0.1.0",
+        "prerelease": true,
+        "tag": "v0.1.0"
+      }
+    },
+    "https://github.com/nandbrew/boatcolors": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/BoatColors/releases/download/v0.2.2/BoatColors.dll",
+            "name": "BoatColors.dll",
+            "size": 15360
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/BoatColors/releases/tag/v0.2.2",
+        "name": "Boat Colors v0.2.2",
+        "prerelease": false,
+        "tag": "v0.2.2"
+      }
+    },
+    "https://github.com/nandbrew/borderexpander": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/BorderExpander/releases/download/v0.6.3/BorderExpander.dll",
+            "name": "BorderExpander.dll",
+            "size": 29696
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/BorderExpander/releases/tag/v0.6.3",
+        "name": "Border Expander v0.6.3",
+        "prerelease": false,
+        "tag": "v0.6.3"
+      }
+    },
+    "https://github.com/nandbrew/chronianmugfix": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/ChronianMugFix/releases/download/v0.0.1/ChronianMugFix.dll",
+            "name": "ChronianMugFix.dll",
+            "size": 4608
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/ChronianMugFix/releases/tag/v0.0.1",
+        "name": "Chronian Mug Fix v0.0.1",
+        "prerelease": false,
+        "tag": "v0.0.1"
+      }
+    },
+    "https://github.com/nandbrew/dockclippingpatch": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/DockClippingPatch/releases/download/v0.0.1/DockClippingPatch.dll",
+            "name": "DockClippingPatch.dll",
+            "size": 5120
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/DockClippingPatch/releases/tag/v0.0.1",
+        "name": "Dock Clipping Patch v0.0.1",
+        "prerelease": false,
+        "tag": "v0.0.1"
+      }
+    },
+    "https://github.com/nandbrew/dynamiclights": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/DynamicLights/releases/download/v0.3.1/Dynamic.Lights.zip",
+            "name": "Dynamic.Lights.zip",
+            "size": 64486
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/DynamicLights/releases/tag/v0.3.1",
+        "name": "Dynamic Lights v0.3.1",
+        "prerelease": false,
+        "tag": "v0.3.1"
+      }
+    },
+    "https://github.com/nandbrew/dynamicsailcenter": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/DynamicSailCenter/releases/download/v0.0.2/DynamicSailCenter.dll",
+            "name": "DynamicSailCenter.dll",
+            "size": 7680
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/DynamicSailCenter/releases/tag/v0.0.2",
+        "name": "DynamicSailCenter v0.0.2",
+        "prerelease": false,
+        "tag": "v0.0.2"
+      }
+    },
+    "https://github.com/nandbrew/furniturefix": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/FurnitureFix/releases/download/v1.1.3/FurnitureFix.dll",
+            "name": "FurnitureFix.dll",
+            "size": 9216
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/FurnitureFix/releases/tag/v1.1.3",
+        "name": "Furniture Fix v1.1.3",
+        "prerelease": false,
+        "tag": "v1.1.3"
+      }
+    },
+    "https://github.com/nandbrew/headbonker": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/HeadBonker/releases/download/v0.0.3/HeadBonker.zip",
+            "name": "HeadBonker.zip",
+            "size": 71099
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/HeadBonker/releases/tag/v0.0.3",
+        "name": "HeadBonker v0.0.3",
+        "prerelease": false,
+        "tag": "v0.0.3"
+      }
+    },
+    "https://github.com/nandbrew/localclocks": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/LocalClocks/releases/download/v0.0.1/LocalClocks.dll",
+            "name": "LocalClocks.dll",
+            "size": 6656
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/LocalClocks/releases/tag/v0.0.1",
+        "name": "LocalClocks v0.0.1",
+        "prerelease": false,
+        "tag": "v0.0.1"
+      }
+    },
+    "https://github.com/nandbrew/missionrework": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/MissionRework/releases/download/v1.0.4/MissionRework.dll",
+            "name": "MissionRework.dll",
+            "size": 15872
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/MissionRework/releases/tag/v1.0.4",
+        "name": "Mission Rework v1.0.4",
+        "prerelease": false,
+        "tag": "v1.0.4"
+      }
+    },
+    "https://github.com/nandbrew/nandcommand": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/NANDCommand/releases/download/v1.0.16/NANDCommand.dll",
+            "name": "NANDCommand.dll",
+            "size": 64512
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/NANDCommand/releases/tag/v1.0.16",
+        "name": "NANDCommand v1.0.16",
+        "prerelease": false,
+        "tag": "v1.0.16"
+      }
+    },
+    "https://github.com/nandbrew/nandfixes": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/NANDFixes/releases/download/v1.5.0/NANDFixes.dll",
+            "name": "NANDFixes.dll",
+            "size": 40448
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/NANDFixes/releases/tag/v1.5.0",
+        "name": "NANDFixes v1.5.0",
+        "prerelease": false,
+        "tag": "v1.5.0"
+      }
+    },
+    "https://github.com/nandbrew/nandtweaks": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/NANDTweaks/releases/download/v1.7.6/NANDTweaks_176.zip",
+            "name": "NANDTweaks_176.zip",
+            "size": 468189
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/NANDTweaks/releases/tag/v1.7.6",
+        "name": "NANDTweaks v1.7.6",
+        "prerelease": false,
+        "tag": "v1.7.6"
+      }
+    },
+    "https://github.com/nandbrew/portablesaves": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/PortableSaves/releases/download/v1.1.0/PortableSaves.dll",
+            "name": "PortableSaves.dll",
+            "size": 6144
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/PortableSaves/releases/tag/v1.1.0",
+        "name": "PortableSaves v1.1",
+        "prerelease": false,
+        "tag": "v1.1.0"
+      }
+    },
+    "https://github.com/nandbrew/sailcollisionfix": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/SailCollisionFix/releases/download/v1.1.3/SailCollisionFix.dll",
+            "name": "SailCollisionFix.dll",
+            "size": 6144
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/SailCollisionFix/releases/tag/v1.1.3",
+        "name": "Sail Collision Fix v1.1.3",
+        "prerelease": false,
+        "tag": "v1.1.3"
+      }
+    },
+    "https://github.com/nandbrew/sailwinddifficulty": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/SailwindDifficulty/releases/download/v1.1.1/SailwindDifficulty.dll",
+            "name": "SailwindDifficulty.dll",
+            "size": 19456
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/SailwindDifficulty/releases/tag/v1.1.1",
+        "name": "Sailwind Difficulty v1.1.1",
+        "prerelease": false,
+        "tag": "v1.1.1"
+      }
+    },
+    "https://github.com/nandbrew/savecleaner": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/SaveCleaner/releases/download/v0.4.1/SaveCleaner.dll",
+            "name": "SaveCleaner.dll",
+            "size": 16896
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/SaveCleaner/releases/tag/v0.4.1",
+        "name": "SaveCleaner v0.4.1",
+        "prerelease": false,
+        "tag": "v0.4.1"
+      }
+    },
+    "https://github.com/nandbrew/scrambled-seas": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/scrambled-seas/releases/download/v7.3.2/ScrambledSeas_732.zip",
+            "name": "ScrambledSeas_732.zip",
+            "size": 1666997
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/scrambled-seas/releases/tag/v7.3.2",
+        "name": "Scrambled Seas v7.3.2",
+        "prerelease": false,
+        "tag": "v7.3.2"
+      }
+    },
+    "https://github.com/nandbrew/shipshape": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/ShipShape/releases/download/v1.5.0/ShipShape.dll",
+            "name": "ShipShape.dll",
+            "size": 11264
+          },
+          {
+            "download_url": "https://github.com/NANDbrew/ShipShape/releases/download/v1.5.0/ShipShape_paintable.dll",
+            "name": "ShipShape_paintable.dll",
+            "size": 12288
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/ShipShape/releases/tag/v1.5.0",
+        "name": "ShipShape v1.5.0",
+        "prerelease": false,
+        "tag": "v1.5.0"
+      }
+    },
+    "https://github.com/nandbrew/shipyardexpansion": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/ShipyardExpansion/releases/download/v0.13.0/ShipyardExpansion_0130.zip",
+            "name": "ShipyardExpansion_0130.zip",
+            "size": 115895731
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/ShipyardExpansion/releases/tag/v0.13.0",
+        "name": "Shipyard Expansion v0.13.0 Pre-release",
+        "prerelease": true,
+        "tag": "v0.13.0"
+      },
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/ShipyardExpansion/releases/download/v0.12.2/ShipyardExpansion_0122.zip",
+            "name": "ShipyardExpansion_0122.zip",
+            "size": 128356587
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/ShipyardExpansion/releases/tag/v0.12.2",
+        "name": "Shipyard Expansion v0.12.2",
+        "prerelease": false,
+        "tag": "v0.12.2"
+      }
+    },
+    "https://github.com/nandbrew/simpletides": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/SimpleTides/releases/download/v1.1.0/SimpleTides.dll",
+            "name": "SimpleTides.dll",
+            "size": 14848
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/SimpleTides/releases/tag/v1.1.0",
+        "name": "Simple Tides v1.1.0",
+        "prerelease": false,
+        "tag": "v1.1.0"
+      }
+    },
+    "https://github.com/nandbrew/stickyfix": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/StickyFix/releases/download/v0.0.3/StickyFix.dll",
+            "name": "StickyFix.dll",
+            "size": 6144
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/StickyFix/releases/tag/v0.0.3",
+        "name": "StickyFix v0.0.3",
+        "prerelease": true,
+        "tag": "v0.0.3"
+      }
+    },
+    "https://github.com/nandbrew/talkativenpcs": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/TalkativeNPCs/releases/download/v1.0.0/TalkativeNPCs.zip",
+            "name": "TalkativeNPCs.zip",
+            "size": 123048
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/TalkativeNPCs/releases/tag/v1.0.0",
+        "name": "Talkative NPCs v1.0.0",
+        "prerelease": false,
+        "tag": "v1.0.0"
+      }
+    },
+    "https://github.com/nandbrew/throwableropes": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/ThrowableRopes/releases/download/v0.1.0/ThrowableRopes.dll",
+            "name": "ThrowableRopes.dll",
+            "size": 11264
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/ThrowableRopes/releases/tag/v0.1.0",
+        "name": "Throwable Ropes v0.1.0",
+        "prerelease": false,
+        "tag": "v0.1.0"
+      }
+    },
+    "https://github.com/nandbrew/timescale": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/TimeScale/releases/download/v1.0.2/SWTimeScale.dll",
+            "name": "SWTimeScale.dll",
+            "size": 5632
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/TimeScale/releases/tag/v1.0.2",
+        "name": "Sailwind TimeScale v1.0.2",
+        "prerelease": false,
+        "tag": "v1.0.2"
+      }
+    },
+    "https://github.com/nandbrew/towableboats": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/TowableBoats/releases/download/v0.2.9/TowableBoats.zip",
+            "name": "TowableBoats.zip",
+            "size": 302269
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/TowableBoats/releases/tag/v0.2.9",
+        "name": "TowableBoats v0.2.9",
+        "prerelease": false,
+        "tag": "v0.2.9"
+      }
+    },
+    "https://github.com/nandbrew/waterwarning": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/WaterWarning/releases/download/v1.0.0/WaterWarning.dll",
+            "name": "WaterWarning.dll",
+            "size": 8704
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/WaterWarning/releases/tag/v1.0.0",
+        "name": "WaterWarning v1.0.0",
+        "prerelease": false,
+        "tag": "v1.0.0"
+      }
+    },
+    "https://github.com/nandbrew/windicators": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/NANDbrew/Windicators/releases/download/v1.2.2/Windicators_122.zip",
+            "name": "Windicators_122.zip",
+            "size": 18255504
+          }
+        ],
+        "html_url": "https://github.com/NANDbrew/Windicators/releases/tag/v1.2.2",
+        "name": "Windicators v1.2.2",
+        "prerelease": false,
+        "tag": "v1.2.2"
+      }
+    },
+    "https://github.com/regnion/custom-aelasyl-paints": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Regnion/Custom-Aelasyl-Paints/releases/download/textures/CustomAelasylPaint.zip",
+            "name": "CustomAelasylPaint.zip",
+            "size": 46719568
+          }
+        ],
+        "html_url": "https://github.com/Regnion/Custom-Aelasyl-Paints/releases/tag/textures",
+        "name": "Custom Aelasyl Paints+",
+        "prerelease": false,
+        "tag": "textures"
+      }
+    },
+    "https://github.com/regnion/custom-ship-paints": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Regnion/Custom-Ship-Paints/releases/download/textures/CustomShipPaint.zip",
+            "name": "CustomShipPaint.zip",
+            "size": 75785356
+          }
+        ],
+        "html_url": "https://github.com/Regnion/Custom-Ship-Paints/releases/tag/textures",
+        "name": "Custom Ship Paints",
+        "prerelease": false,
+        "tag": "textures"
+      }
+    },
+    "https://github.com/regnion/swan-class_sloop-of-war": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Regnion/Swan-class_Sloop-of-War/releases/download/1.1.1/Swan_Release_1.1.1.zip",
+            "name": "Swan_Release_1.1.1.zip",
+            "size": 135882440
+          }
+        ],
+        "html_url": "https://github.com/Regnion/Swan-class_Sloop-of-War/releases/tag/1.1.1",
+        "name": "Swan 1.1.1 \"Bit of a gaff\"",
+        "prerelease": false,
+        "tag": "1.1.1"
+      }
+    },
+    "https://github.com/skeptic043/chartroom-at-sea": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Skeptic043/Chartroom-at-Sea/releases/download/v0.4.8/ChartroomAtSea-0.4.8.zip",
+            "name": "ChartroomAtSea-0.4.8.zip",
+            "size": 405385
+          }
+        ],
+        "html_url": "https://github.com/Skeptic043/Chartroom-at-Sea/releases/tag/v0.4.8",
+        "name": "Chartroom at Sea 0.4.8",
+        "prerelease": false,
+        "tag": "v0.4.8"
+      }
+    },
+    "https://github.com/skeptic043/sailwind-alarm-clock": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Skeptic043/sailwind-alarm-clock/releases/download/v0.3.0/AlarmClock-0.3.0.zip",
+            "name": "AlarmClock-0.3.0.zip",
+            "size": 753416
+          }
+        ],
+        "html_url": "https://github.com/Skeptic043/sailwind-alarm-clock/releases/tag/v0.3.0",
+        "name": "Alarm Clock 0.3.0",
+        "prerelease": false,
+        "tag": "v0.3.0"
+      }
+    },
+    "https://github.com/skeptic043/sailwind-custom-paintings": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Skeptic043/sailwind-custom-paintings/releases/download/v0.2.4/CustomPaintings-0.2.4.zip",
+            "name": "CustomPaintings-0.2.4.zip",
+            "size": 84577
+          }
+        ],
+        "html_url": "https://github.com/Skeptic043/sailwind-custom-paintings/releases/tag/v0.2.4",
+        "name": "Custom Paintings 0.2.4",
+        "prerelease": false,
+        "tag": "v0.2.4"
+      }
+    },
+    "https://github.com/skeptic043/sailwind-drop-safety": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Skeptic043/Sailwind-Drop-Safety/releases/download/v1.1.1/DropSafety-1.1.1.zip",
+            "name": "DropSafety-1.1.1.zip",
+            "size": 31318
+          }
+        ],
+        "html_url": "https://github.com/Skeptic043/Sailwind-Drop-Safety/releases/tag/v1.1.1",
+        "name": "Sailwind Drop Safety 1.1.1",
+        "prerelease": false,
+        "tag": "v1.1.1"
+      }
+    },
+    "https://github.com/skeptic043/sailwind-easy-sweeper": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Skeptic043/Sailwind-Easy-Sweeper/releases/download/v0.1.3/EasySweeper-0.1.3.zip",
+            "name": "EasySweeper-0.1.3.zip",
+            "size": 88438
+          }
+        ],
+        "html_url": "https://github.com/Skeptic043/Sailwind-Easy-Sweeper/releases/tag/v0.1.3",
+        "name": "Easy Sweeper 0.1.3",
+        "prerelease": false,
+        "tag": "v0.1.3"
+      }
+    },
+    "https://github.com/skeptic043/sailwind-fast-forward": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Skeptic043/Sailwind-Fast-Forward/releases/download/v1.3.1/SailwindFastForward-1.3.1.zip",
+            "name": "SailwindFastForward-1.3.1.zip",
+            "size": 34588
+          }
+        ],
+        "html_url": "https://github.com/Skeptic043/Sailwind-Fast-Forward/releases/tag/v1.3.1",
+        "name": "Sailwind Fast Forward 1.3.1",
+        "prerelease": false,
+        "tag": "v1.3.1"
+      }
+    },
+    "https://github.com/skeptic043/sailwind-helmvr": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Skeptic043/Sailwind-HelmVR/releases/download/v0.11.2/HelmVR-0.11.2.zip",
+            "name": "HelmVR-0.11.2.zip",
+            "size": 71654
+          }
+        ],
+        "html_url": "https://github.com/Skeptic043/Sailwind-HelmVR/releases/tag/v0.11.2",
+        "name": "Sailwind HelmVR 0.11.2",
+        "prerelease": false,
+        "tag": "v0.11.2"
+      }
+    },
+    "https://github.com/skeptic043/sailwind-new-beginnings": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Skeptic043/sailwind-new-beginnings/releases/download/v1.10.0/NewBeginnings-1.10.0.zip",
+            "name": "NewBeginnings-1.10.0.zip",
+            "size": 212204
+          }
+        ],
+        "html_url": "https://github.com/Skeptic043/sailwind-new-beginnings/releases/tag/v1.10.0",
+        "name": "New Beginnings 1.10.0",
+        "prerelease": false,
+        "tag": "v1.10.0"
+      }
+    },
+    "https://github.com/skeptic043/sailwind-radio": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Skeptic043/Sailwind-Radio/releases/download/v1.7.3/SailwindRadio-1.7.3.zip",
+            "name": "SailwindRadio-1.7.3.zip",
+            "size": 1272591
+          }
+        ],
+        "html_url": "https://github.com/Skeptic043/Sailwind-Radio/releases/tag/v1.7.3",
+        "name": "Sailwind Radio 1.7.3",
+        "prerelease": false,
+        "tag": "v1.7.3"
+      }
+    },
+    "https://github.com/skeptic043/sailwind-voyage-recorder": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Skeptic043/sailwind-voyage-recorder/releases/download/v0.4.9/VoyageRecorder-0.4.9.zip",
+            "name": "VoyageRecorder-0.4.9.zip",
+            "size": 116193
+          }
+        ],
+        "html_url": "https://github.com/Skeptic043/sailwind-voyage-recorder/releases/tag/v0.4.9",
+        "name": "Voyage Recorder 0.4.9",
+        "prerelease": false,
+        "tag": "v0.4.9"
+      }
+    },
+    "https://github.com/skeptic043/sailwindreceiptalert": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Skeptic043/SailwindReceiptAlert/releases/download/v1.1.1/SailwindReceiptAlert-1.1.1.zip",
+            "name": "SailwindReceiptAlert-1.1.1.zip",
+            "size": 9192
+          }
+        ],
+        "html_url": "https://github.com/Skeptic043/SailwindReceiptAlert/releases/tag/v1.1.1",
+        "name": "Sailwind Receipt Alert 1.1.1",
+        "prerelease": false,
+        "tag": "v1.1.1"
+      }
+    },
+    "https://github.com/skeptic043/ship-shuffle": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Skeptic043/ship-shuffle/releases/download/v1.0.4/ShipShuffle-1.0.4.zip",
+            "name": "ShipShuffle-1.0.4.zip",
+            "size": 166468
+          }
+        ],
+        "html_url": "https://github.com/Skeptic043/ship-shuffle/releases/tag/v1.0.4",
+        "name": "Ship Shuffle 1.0.4",
+        "prerelease": false,
+        "tag": "v1.0.4"
+      }
+    },
+    "https://github.com/sum-rock/moresailwindsails": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/sum-rock/MoreSailwindSails/releases/download/v0.4.3/MoreSailwindSails.dll",
+            "name": "MoreSailwindSails.dll",
+            "size": 3936768
+          }
+        ],
+        "html_url": "https://github.com/sum-rock/MoreSailwindSails/releases/tag/v0.4.3",
+        "name": "v0.4.3",
+        "prerelease": false,
+        "tag": "v0.4.3"
+      }
+    },
+    "https://github.com/theoriginofallevil/shattered-seas-expansion": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/TheOriginOfAllEvil/Shattered-Seas-Expansion/releases/download/1.3.1/ShatteredSeasExpansion_v1.3.1.zip",
+            "name": "ShatteredSeasExpansion_v1.3.1.zip",
+            "size": 29735967
+          }
+        ],
+        "html_url": "https://github.com/TheOriginOfAllEvil/Shattered-Seas-Expansion/releases/tag/1.3.1",
+        "name": "1.3.1 - Texture issue hotfix",
+        "prerelease": false,
+        "tag": "1.3.1"
+      }
+    },
+    "https://github.com/theoriginofallevil/shroud-small-standalone": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/TheOriginOfAllEvil/Shroud-Small-Standalone/releases/download/1.4.0/Shattered.Seas.Small_v1.4.0.zip",
+            "name": "Shattered.Seas.Small_v1.4.0.zip",
+            "size": 14573709
+          }
+        ],
+        "html_url": "https://github.com/TheOriginOfAllEvil/Shroud-Small-Standalone/releases/tag/1.4.0",
+        "name": "1.4.0 - Bug Fixes and Shipyard Color Compatibility v1",
+        "prerelease": false,
+        "tag": "1.4.0"
+      }
+    },
+    "https://github.com/theoriginofallevil/the-gaff-pack": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/TheOriginOfAllEvil/The-Gaff-Pack/releases/download/v0.4.0/Crystal.Isles.Sail.Pack.0.4.0.zip",
+            "name": "Crystal.Isles.Sail.Pack.0.4.0.zip",
+            "size": 5853591
+          }
+        ],
+        "html_url": "https://github.com/TheOriginOfAllEvil/The-Gaff-Pack/releases/tag/v0.4.0",
+        "name": "Gaff Pack v0.4.0 - Jackyard Release and Code Update",
+        "prerelease": false,
+        "tag": "v0.4.0"
+      }
+    },
+    "https://github.com/viking-d-mike/messageinabottle": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Viking-D-Mike/MessageInABottle/releases/download/v1.0.0/MessageInABottle-1.0.0.zip",
+            "name": "MessageInABottle-1.0.0.zip",
+            "size": 9833706
+          }
+        ],
+        "html_url": "https://github.com/Viking-D-Mike/MessageInABottle/releases/tag/v1.0.0",
+        "name": "Message in a Bottle 1.0.0",
+        "prerelease": false,
+        "tag": "v1.0.0"
+      }
+    },
+    "https://github.com/viking-d-mike/musicmod": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Viking-D-Mike/MusicMod/releases/download/v1.3.0/MusicMod-1.3.0.zip",
+            "name": "MusicMod-1.3.0.zip",
+            "size": 7637069
+          }
+        ],
+        "html_url": "https://github.com/Viking-D-Mike/MusicMod/releases/tag/v1.3.0",
+        "name": "MusicMod 1.3.0",
+        "prerelease": false,
+        "tag": "v1.3.0"
+      }
+    },
+    "https://github.com/viking-d-mike/sailorskeepsakes": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Viking-D-Mike/SailorsKeepsakes/releases/download/v1.2.0/SailorsKeepsakes-1.2.0.zip",
+            "name": "SailorsKeepsakes-1.2.0.zip",
+            "size": 35848570
+          }
+        ],
+        "html_url": "https://github.com/Viking-D-Mike/SailorsKeepsakes/releases/tag/v1.2.0",
+        "name": "Sailor's Keepsakes 1.2.0",
+        "prerelease": false,
+        "tag": "v1.2.0"
+      }
+    },
+    "https://github.com/viking-d-mike/throwinghooks": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/Viking-D-Mike/ThrowingHooks/releases/download/v1.0.5/VDMThrowingHooks-1.0.5.zip",
+            "name": "VDMThrowingHooks-1.0.5.zip",
+            "size": 702629
+          }
+        ],
+        "html_url": "https://github.com/Viking-D-Mike/ThrowingHooks/releases/tag/v1.0.5",
+        "name": "1.0.5",
+        "prerelease": false,
+        "tag": "v1.0.5"
+      }
+    },
+    "https://github.com/winterspices/ageofexploration": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/winterspices/AgeOfExploration/releases/download/v0.3.1/AgeOfExploration.zip",
+            "name": "AgeOfExploration.zip",
+            "size": 187992552
+          }
+        ],
+        "html_url": "https://github.com/winterspices/AgeOfExploration/releases/tag/v0.3.1",
+        "name": "v0.3.1",
+        "prerelease": false,
+        "tag": "v0.3.1"
+      }
+    },
+    "https://github.com/winterspices/betterports": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/winterspices/BetterPorts/releases/download/v1.1.2/Better.Ports.zip",
+            "name": "Better.Ports.zip",
+            "size": 148756786
+          }
+        ],
+        "html_url": "https://github.com/winterspices/BetterPorts/releases/tag/v1.1.2",
+        "name": "v1.1.2",
+        "prerelease": false,
+        "tag": "v1.1.2"
+      }
+    },
+    "https://github.com/winterspices/customislandapi": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/winterspices/CustomIslandAPI/releases/download/v1.1.0/CustomIslandAPI.dll",
+            "name": "CustomIslandAPI.dll",
+            "size": 16896
+          }
+        ],
+        "html_url": "https://github.com/winterspices/CustomIslandAPI/releases/tag/v1.1.0",
+        "name": "v1.1.0",
+        "prerelease": false,
+        "tag": "v1.1.0"
+      }
+    },
+    "https://github.com/winterspices/hmsleopard": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/winterspices/HMSLeopard/releases/download/v1.6.3/Leopard.zip",
+            "name": "Leopard.zip",
+            "size": 27262491
+          }
+        ],
+        "html_url": "https://github.com/winterspices/HMSLeopard/releases/tag/v1.6.3",
+        "name": "v1.6.3",
+        "prerelease": false,
+        "tag": "v1.6.3"
+      }
+    },
+    "https://github.com/zallek/sailwind-regatta": {
+      "checked_at": "2026-12-15T00:59:04Z",
+      "prerelease": null,
+      "stable": {
+        "assets": [
+          {
+            "download_url": "https://github.com/zallek/sailwind-regatta/releases/download/0.2.2/SailwindRegatta.dll",
+            "name": "SailwindRegatta.dll",
+            "size": 50176
+          }
+        ],
+        "html_url": "https://github.com/zallek/sailwind-regatta/releases/tag/0.2.2",
+        "name": "0.2.2",
+        "prerelease": false,
+        "tag": "0.2.2"
+      }
+    }
+  },
+  "schema_version": 1
+}
