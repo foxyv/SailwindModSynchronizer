@@ -7,7 +7,7 @@ import shutil
 import tempfile
 from collections.abc import Callable, Collection, Iterable
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timezone
 from itertools import chain
 from pathlib import Path
 
@@ -30,6 +30,7 @@ from sailwind_mod_sync.catalog.github import (
     MOD_FILE_SUFFIXES,
     list_releases,
     parse_repo_url,
+    release_download_size,
     release_version,
     release_version_text,
 )
@@ -78,6 +79,7 @@ from sailwind_mod_sync.library.special_mods import (
     coop_dll_search_path,
     is_coop_guid,
     known_repo_for,
+    release_asset_hints,
     tied_pack_guids,
     unlisted_mod_name,
 )
@@ -167,6 +169,7 @@ class Manager:
         http: HttpClient | None = None,
     ) -> None:
         self.paths = paths or AppPaths()
+        self.confirm_deferred: Callable[[str, str, str], bool] | None = None
         self.paths.ensure()
         self._setup_logging()
         self.config = config or load_config(self.paths)
@@ -388,13 +391,28 @@ class Manager:
                     continue
                 from_index = key in indexed_keys
                 for entry in entries_by_repo.get(key, ()):
+                    size = release_download_size(
+                        release,
+                        entry.primary_guid,
+                        entry.repo,
+                        (*release_asset_hints(entry.primary_guid), *entry.plugin_folders),
+                    )
                     if from_index:
                         changed = False
                         if not (entry.available and entry.latest_raw and not is_newer(raw, entry.latest_raw)):
+                            entry.published_at = release.published_at
+                            entry.download_size = size
                             entry.latest_raw = raw
                             entry.latest_version = version_id(raw)
                             entry.available = bool(entry.latest_version)
                             changed = True
+                        elif version_id(raw) == version_id(entry.latest_raw):
+                            if release.published_at and entry.published_at != release.published_at:
+                                entry.published_at = release.published_at
+                                changed = True
+                            if size > 0 and entry.download_size != size:
+                                entry.download_size = size
+                                changed = True
                         if entry.prerelease_raw and entry.latest_raw and not is_newer(entry.prerelease_raw, entry.latest_raw):
                             entry.prerelease_raw = ""
                             changed = True
@@ -412,6 +430,10 @@ class Manager:
                         latest[entry.primary_guid] = raw
                         for guid in entry.guids:
                             latest[guid] = raw
+                        if release.published_at or version_id(entry.latest_raw) != version_id(raw):
+                            entry.published_at = release.published_at
+                        if size > 0 or version_id(entry.latest_raw) != version_id(raw):
+                            entry.download_size = size
                         entry.latest_raw = raw
                         entry.latest_version = version_id(raw)
                         entry.available = bool(entry.latest_version)
@@ -461,7 +483,7 @@ class Manager:
                 if needs_repack(dest):
                     dest = repack_as_zip(dest, dest.with_suffix(".zip"))
                 hints = (ref.repo, asset.name or "")
-                discovered.extend(discover_local_file(dest, catalog=self.catalog, hints=hints))
+                discovered.extend(discover_local_file(dest, catalog=self.catalog, hints=hints, for_catalog=True))
         custom = load_custom_catalog(self.paths)
         added: list[CatalogEntry] = []
         seen: set[str] = set()
@@ -475,13 +497,17 @@ class Manager:
                 skipped.append(existing.name or existing.primary_guid)
                 continue
             seen.add(guid)
-            folder = (getattr(unit, "name", None) or "").strip()
+            folder = unit.plugin_folder
             entry = CatalogEntry(
                 repo=repo,
                 guids=[guid],
                 primary_guid=guid,
-                name=folder or catalog_mod_name(guid),
+                name=unit.name.strip() or folder or catalog_mod_name(guid),
                 latest_raw=version_raw,
+                published_at=release.published_at,
+                download_size=release_download_size(
+                    release, guid, repo, (*release_asset_hints(guid), *([folder] if folder else [])),
+                ),
                 latest_version=version,
                 available=bool(version),
                 custom=True,
@@ -498,6 +524,8 @@ class Manager:
                 primary_guid=guid,
                 name=ref.repo,
                 latest_raw=version_raw,
+                published_at=release.published_at,
+                download_size=release_download_size(release, guid, repo, release_asset_hints(guid)),
                 latest_version=version,
                 available=bool(version),
                 custom=True,
@@ -1013,6 +1041,8 @@ class Manager:
         bundled = self.library.read_mod_meta(PLAYER_MODEL_GUID, key)
         if bundled is not None and (current is None or is_newer(bundled.version, current.version)):
             added = current is None
+            if current is not None:
+                self._confirm_dependency_update(pack, current, bundled.version)
             current = self.add_library_mod_to_pack(
                 pack_id, PLAYER_MODEL_GUID, key, progress=progress, resolve_conflicts=resolve_conflicts,
                 resolve_unowned_folders=resolve_unowned_folders,
@@ -1157,6 +1187,15 @@ class Manager:
 
         Downloads go dependencies first, and the mods they need are added too.
         """
+        if add and plan.update:
+            pack = self.packs.get(pack_id)
+            for guid in plan.update:
+                pin = pack.find_mod(guid)
+                if pin is not None:
+                    entry = find_entry(self.catalog, guid, pin.repo)
+                    target = update_target(entry, pin.version, prereleases=self.config.prerelease_updates)
+                    if target:
+                        self._confirm_dependency_update(pack, pin, target)
         for guid in plan.enable:
             self._set_bulk_mod_enabled(pack_id, guid, True, resolve_conflicts)
         if not add:
@@ -1188,6 +1227,8 @@ class Manager:
             pinned = pack.find_mod(guid)
             if pinned is None or not _takes_repo(pack, pinned, pack_id):
                 continue
+            if not same_repo(pinned.repo, page):
+                pinned.skipped_version = ""
             pinned.repo = page
             self.packs.save(pack)
         for entry in self.library.list_mods():
@@ -1273,6 +1314,8 @@ class Manager:
             if pinned is None:
                 continue
             takes_repo = _takes_repo(pack, pinned, pack_id)
+            if takes_repo and not same_repo(pinned.repo, page):
+                pinned.skipped_version = ""
             if new_guid == guid:
                 if takes_repo:
                     pinned.repo = page
@@ -1289,6 +1332,8 @@ class Manager:
                 remaining = [mod for mod in remaining if mod.guid != new_guid]
                 existing.version = pinned.version
                 existing.version_raw = pinned.version_raw or existing.version_raw
+                if takes_repo and not same_repo(existing.repo, page):
+                    existing.skipped_version = ""
                 existing.repo = page if takes_repo else existing.repo or pinned.repo
                 existing.enabled = pinned.enabled
                 existing.plugin_folders = list(pinned.plugin_folders or existing.plugin_folders)
@@ -1486,6 +1531,22 @@ class Manager:
             raise error
         return matched
 
+    def set_update_preference(self, pack_id: str, guid: str, skipped: str, paused: bool) -> None:
+        self.packs.check_recovery(pack_id)
+        pack = self.packs.get(pack_id)
+        pin = pack.find_mod(guid)
+        if pin is None:
+            raise ValueError(f"{guid} is no longer in this pack")
+        pin.skipped_version = "" if paused else skipped
+        pin.updates_paused = paused
+        self.packs.save(pack)
+
+    def _confirm_dependency_update(self, pack: ModPack, pin: PinnedMod, target: str) -> None:
+        if pin.deferral(target) and not (
+            self.confirm_deferred and self.confirm_deferred(pack.name, pin.guid, target)
+        ):
+            raise ChangeCancelled(f"Kept the deferred version of {pin.guid} in {pack.name}")
+
     def update_mod(
         self, pack_id: str, guid: str, progress: ProgressFn | None = None,
         *, resolve_conflicts: ConflictResolver | None = None,
@@ -1527,10 +1588,17 @@ class Manager:
         updated: list[PinnedMod] = []
         failures: list[str] = []
         for index, guid in enumerate(guids, start=1):
-            if progress:
-                progress(f"Updating {guid} ({index}/{len(guids)})…")
             try:
+                pin = self.packs.get(pack_id).find_mod(guid)
+                if pin and (pin.updates_paused or pin.skipped_version) and not pin.offered_update(
+                    find_entry(self.catalog, guid, pin.repo), prereleases=self.config.prerelease_updates,
+                ):
+                    continue
+                if progress:
+                    progress(f"Updating {guid} ({index}/{len(guids)})…")
                 updated.append(self.update_mod(pack_id, guid, progress=progress, resolve_conflicts=resolve_conflicts))
+            except ChangeCancelled as exc:
+                log.info("Did not update %s in pack %s: %s", guid, pack_id, exc)
             except Exception as exc:
                 log.warning("Could not update %s in pack %s: %s", guid, pack_id, exc)
                 failures.append(f"{guid}: {str(exc).strip() or type(exc).__name__}")
@@ -1541,7 +1609,7 @@ class Manager:
         prereleases = self.config.prerelease_updates
         return [
             pinned.guid for pinned in pack.mods
-            if update_target(find_entry(self.catalog, pinned.guid, pinned.repo), pinned.version, prereleases=prereleases)
+            if pinned.offered_update(find_entry(self.catalog, pinned.guid, pinned.repo), prereleases=prereleases)
         ]
 
     def set_mod_enabled(
@@ -1635,6 +1703,13 @@ class Manager:
         self.packs.check_recovery(pack_id)
         pack = self.packs.get(pack_id)
         previous = pack.find_mod(pinned.guid)
+        if previous:
+            pinned.updates_paused = previous.updates_paused
+            skipped = previous.skipped_version
+            source_changed = previous.repo != pinned.repo and not same_repo(previous.repo, pinned.repo)
+            if skipped and (source_changed or version_key(pinned.version) >= version_key(skipped)):
+                skipped = ""
+            pinned.skipped_version = skipped
         if install or require_artifact or cache_target is not None:
             self._check_artifact_recovery(cache_target if cache_target is not None else extracted.parent)
         artifact_folders = (
@@ -1724,6 +1799,13 @@ class Manager:
                 pinned.plugin_folders = [
                     *artifact_folders, *(name for name in kept_only if name.casefold() not in shipped),
                 ]
+            if previous is None:
+                pinned.added_at = datetime.now(timezone.utc).isoformat()
+            else:
+                pinned.added_at = previous.added_at
+                pinned.updated_at = previous.updated_at
+                if previous.version != pinned.version:
+                    pinned.updated_at = datetime.now(timezone.utc).isoformat()
             pack.mods = [mod for mod in pack.mods if mod.guid != pinned.guid] + [pinned]
             pack.mods.sort(key=lambda mod: mod.guid.lower())
             planned_manifest = (json.dumps(pack.to_dict(), indent=2) + "\n").encode("utf-8")
@@ -2310,6 +2392,7 @@ class Manager:
                     enabled=True,
                     plugin_folders=folders,
                     version_raw=plugin.version_raw,
+                    added_at=datetime.now(timezone.utc).isoformat(),
                 ),
             )
         self.prepare_pack(pack.id, progress=progress)
