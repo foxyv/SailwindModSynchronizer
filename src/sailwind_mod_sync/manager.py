@@ -7,7 +7,7 @@ import shutil
 import tempfile
 from collections.abc import Callable, Collection, Iterable
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timezone
 from itertools import chain
 from pathlib import Path
 
@@ -105,6 +105,13 @@ from sailwind_mod_sync.packs.dependencies import (
     plan_dependencies,
     rule_requirements,
 )
+from sailwind_mod_sync.packs.history import (
+    PackHistoryEntry,
+    load_pack_history,
+    record_pack_history_batch,
+    rekey_pack_history,
+    utc_timestamp,
+)
 from sailwind_mod_sync.packs.instance import (
     ensure_instance_bepinex,
     sync_pack_patchers,
@@ -167,6 +174,7 @@ class Manager:
         http: HttpClient | None = None,
     ) -> None:
         self.paths = paths or AppPaths()
+        self.confirm_deferred: Callable[[str, str, str], bool] | None = None
         self.paths.ensure()
         self._setup_logging()
         self.config = config or load_config(self.paths)
@@ -391,9 +399,14 @@ class Manager:
                     if from_index:
                         changed = False
                         if not (entry.available and entry.latest_raw and not is_newer(raw, entry.latest_raw)):
+                            entry.published_at = release.published_at
                             entry.latest_raw = raw
                             entry.latest_version = version_id(raw)
                             entry.available = bool(entry.latest_version)
+                            changed = True
+                        elif (release.published_at and version_id(raw) == version_id(entry.latest_raw)
+                              and entry.published_at != release.published_at):
+                            entry.published_at = release.published_at
                             changed = True
                         if entry.prerelease_raw and entry.latest_raw and not is_newer(entry.prerelease_raw, entry.latest_raw):
                             entry.prerelease_raw = ""
@@ -412,6 +425,8 @@ class Manager:
                         latest[entry.primary_guid] = raw
                         for guid in entry.guids:
                             latest[guid] = raw
+                        if release.published_at or version_id(entry.latest_raw) != version_id(raw):
+                            entry.published_at = release.published_at
                         entry.latest_raw = raw
                         entry.latest_version = version_id(raw)
                         entry.available = bool(entry.latest_version)
@@ -461,7 +476,7 @@ class Manager:
                 if needs_repack(dest):
                     dest = repack_as_zip(dest, dest.with_suffix(".zip"))
                 hints = (ref.repo, asset.name or "")
-                discovered.extend(discover_local_file(dest, catalog=self.catalog, hints=hints))
+                discovered.extend(discover_local_file(dest, catalog=self.catalog, hints=hints, for_catalog=True))
         custom = load_custom_catalog(self.paths)
         added: list[CatalogEntry] = []
         seen: set[str] = set()
@@ -475,13 +490,14 @@ class Manager:
                 skipped.append(existing.name or existing.primary_guid)
                 continue
             seen.add(guid)
-            folder = (getattr(unit, "name", None) or "").strip()
+            folder = unit.plugin_folder
             entry = CatalogEntry(
                 repo=repo,
                 guids=[guid],
                 primary_guid=guid,
-                name=folder or catalog_mod_name(guid),
+                name=unit.name.strip() or folder or catalog_mod_name(guid),
                 latest_raw=version_raw,
+                published_at=release.published_at,
                 latest_version=version,
                 available=bool(version),
                 custom=True,
@@ -498,6 +514,7 @@ class Manager:
                 primary_guid=guid,
                 name=ref.repo,
                 latest_raw=version_raw,
+                published_at=release.published_at,
                 latest_version=version,
                 available=bool(version),
                 custom=True,
@@ -1013,6 +1030,8 @@ class Manager:
         bundled = self.library.read_mod_meta(PLAYER_MODEL_GUID, key)
         if bundled is not None and (current is None or is_newer(bundled.version, current.version)):
             added = current is None
+            if current is not None:
+                self._confirm_dependency_update(pack, current, bundled.version)
             current = self.add_library_mod_to_pack(
                 pack_id, PLAYER_MODEL_GUID, key, progress=progress, resolve_conflicts=resolve_conflicts,
                 resolve_unowned_folders=resolve_unowned_folders,
@@ -1157,6 +1176,15 @@ class Manager:
 
         Downloads go dependencies first, and the mods they need are added too.
         """
+        if add and plan.update:
+            pack = self.packs.get(pack_id)
+            for guid in plan.update:
+                pin = pack.find_mod(guid)
+                if pin is not None:
+                    entry = find_entry(self.catalog, guid, pin.repo)
+                    target = update_target(entry, pin.version, prereleases=self.config.prerelease_updates)
+                    if target:
+                        self._confirm_dependency_update(pack, pin, target)
         for guid in plan.enable:
             self._set_bulk_mod_enabled(pack_id, guid, True, resolve_conflicts)
         if not add:
@@ -1188,6 +1216,8 @@ class Manager:
             pinned = pack.find_mod(guid)
             if pinned is None or not _takes_repo(pack, pinned, pack_id):
                 continue
+            if not same_repo(pinned.repo, page):
+                pinned.skipped_version = ""
             pinned.repo = page
             self.packs.save(pack)
         for entry in self.library.list_mods():
@@ -1273,6 +1303,8 @@ class Manager:
             if pinned is None:
                 continue
             takes_repo = _takes_repo(pack, pinned, pack_id)
+            if takes_repo and not same_repo(pinned.repo, page):
+                pinned.skipped_version = ""
             if new_guid == guid:
                 if takes_repo:
                     pinned.repo = page
@@ -1289,6 +1321,8 @@ class Manager:
                 remaining = [mod for mod in remaining if mod.guid != new_guid]
                 existing.version = pinned.version
                 existing.version_raw = pinned.version_raw or existing.version_raw
+                if takes_repo and not same_repo(existing.repo, page):
+                    existing.skipped_version = ""
                 existing.repo = page if takes_repo else existing.repo or pinned.repo
                 existing.enabled = pinned.enabled
                 existing.plugin_folders = list(pinned.plugin_folders or existing.plugin_folders)
@@ -1296,6 +1330,7 @@ class Manager:
             remaining.sort(key=lambda mod: mod.guid.lower())
             pack.mods = remaining
             self.packs.save(pack)
+            rekey_pack_history(self.packs.pack_dir(pack.id), guid, new_guid)
         return new_guid
 
     def missing_mods(self, pack: ModPack | None) -> list[PinnedMod]:
@@ -1486,6 +1521,22 @@ class Manager:
             raise error
         return matched
 
+    def set_update_preference(self, pack_id: str, guid: str, skipped: str, paused: bool) -> None:
+        self.packs.check_recovery(pack_id)
+        pack = self.packs.get(pack_id)
+        pin = pack.find_mod(guid)
+        if pin is None:
+            raise ValueError(f"{guid} is no longer in this pack")
+        pin.skipped_version = "" if paused else skipped
+        pin.updates_paused = paused
+        self.packs.save(pack)
+
+    def _confirm_dependency_update(self, pack: ModPack, pin: PinnedMod, target: str) -> None:
+        if pin.deferral(target) and not (
+            self.confirm_deferred and self.confirm_deferred(pack.name, pin.guid, target)
+        ):
+            raise ChangeCancelled(f"Kept the deferred version of {pin.guid} in {pack.name}")
+
     def update_mod(
         self, pack_id: str, guid: str, progress: ProgressFn | None = None,
         *, resolve_conflicts: ConflictResolver | None = None,
@@ -1527,10 +1578,17 @@ class Manager:
         updated: list[PinnedMod] = []
         failures: list[str] = []
         for index, guid in enumerate(guids, start=1):
-            if progress:
-                progress(f"Updating {guid} ({index}/{len(guids)})…")
             try:
+                pin = self.packs.get(pack_id).find_mod(guid)
+                if pin and (pin.updates_paused or pin.skipped_version) and not pin.offered_update(
+                    find_entry(self.catalog, guid, pin.repo), prereleases=self.config.prerelease_updates,
+                ):
+                    continue
+                if progress:
+                    progress(f"Updating {guid} ({index}/{len(guids)})…")
                 updated.append(self.update_mod(pack_id, guid, progress=progress, resolve_conflicts=resolve_conflicts))
+            except ChangeCancelled as exc:
+                log.info("Did not update %s in pack %s: %s", guid, pack_id, exc)
             except Exception as exc:
                 log.warning("Could not update %s in pack %s: %s", guid, pack_id, exc)
                 failures.append(f"{guid}: {str(exc).strip() or type(exc).__name__}")
@@ -1541,7 +1599,7 @@ class Manager:
         prereleases = self.config.prerelease_updates
         return [
             pinned.guid for pinned in pack.mods
-            if update_target(find_entry(self.catalog, pinned.guid, pinned.repo), pinned.version, prereleases=prereleases)
+            if pinned.offered_update(find_entry(self.catalog, pinned.guid, pinned.repo), prereleases=prereleases)
         ]
 
     def set_mod_enabled(
@@ -1595,6 +1653,71 @@ class Manager:
                     break
         return changed, failures
 
+    def pack_history(self, pack_id: str, *, guid: str = "") -> list[PackHistoryEntry]:
+        """Return recorded history entries for ``pack_id`` (newest first), optionally for one mod."""
+        entries = load_pack_history(self.packs.pack_dir(pack_id), guid=guid)
+        resolved: list[PackHistoryEntry] = []
+        for entry in entries:
+            if entry.mod_name:
+                resolved.append(entry)
+                continue
+            resolved.append(
+                PackHistoryEntry(
+                    timestamp=entry.timestamp,
+                    action=entry.action,
+                    guid=entry.guid,
+                    mod_name=self.mod_display_name(entry.guid),
+                    from_version=entry.from_version,
+                    to_version=entry.to_version,
+                )
+            )
+        return resolved
+
+    def _record_pin_change_history(self, pack_id: str, previous: PinnedMod | None, pinned: PinnedMod) -> None:
+        stamp = utc_timestamp()
+        mod_name = self.mod_display_name(
+            pinned.guid,
+            plugin_folders=list(pinned.plugin_folders),
+            repo=pinned.repo,
+            library_entries=(),
+        )
+        new_version = pinned.version_raw or pinned.version
+        events: list[PackHistoryEntry] = []
+        if previous is None:
+            events.append(
+                PackHistoryEntry(
+                    timestamp=stamp,
+                    action="added",
+                    guid=pinned.guid,
+                    mod_name=mod_name,
+                    to_version=new_version,
+                )
+            )
+        else:
+            if previous.version != pinned.version:
+                events.append(
+                    PackHistoryEntry(
+                        timestamp=stamp,
+                        action="updated",
+                        guid=pinned.guid,
+                        mod_name=mod_name,
+                        from_version=previous.version_raw or previous.version,
+                        to_version=new_version,
+                    )
+                )
+            if previous.enabled != pinned.enabled:
+                events.append(
+                    PackHistoryEntry(
+                        timestamp=stamp,
+                        action="enabled" if pinned.enabled else "disabled",
+                        guid=pinned.guid,
+                        mod_name=mod_name,
+                        to_version=new_version,
+                    )
+                )
+        if events:
+            record_pack_history_batch(self.packs.pack_dir(pack_id), events)
+
     def _set_bulk_mod_enabled(
         self, pack_id: str, guid: str, enabled: bool, resolve_conflicts: ConflictResolver | None = None,
     ) -> None:
@@ -1635,6 +1758,13 @@ class Manager:
         self.packs.check_recovery(pack_id)
         pack = self.packs.get(pack_id)
         previous = pack.find_mod(pinned.guid)
+        if previous:
+            pinned.updates_paused = previous.updates_paused
+            skipped = previous.skipped_version
+            source_changed = previous.repo != pinned.repo and not same_repo(previous.repo, pinned.repo)
+            if skipped and (source_changed or version_key(pinned.version) >= version_key(skipped)):
+                skipped = ""
+            pinned.skipped_version = skipped
         if install or require_artifact or cache_target is not None:
             self._check_artifact_recovery(cache_target if cache_target is not None else extracted.parent)
         artifact_folders = (
@@ -1724,6 +1854,13 @@ class Manager:
                 pinned.plugin_folders = [
                     *artifact_folders, *(name for name in kept_only if name.casefold() not in shipped),
                 ]
+            if previous is None:
+                pinned.added_at = datetime.now(timezone.utc).isoformat()
+            else:
+                pinned.added_at = previous.added_at
+                pinned.updated_at = previous.updated_at
+                if previous.version != pinned.version:
+                    pinned.updated_at = datetime.now(timezone.utc).isoformat()
             pack.mods = [mod for mod in pack.mods if mod.guid != pinned.guid] + [pinned]
             pack.mods.sort(key=lambda mod: mod.guid.lower())
             planned_manifest = (json.dumps(pack.to_dict(), indent=2) + "\n").encode("utf-8")
@@ -1859,6 +1996,8 @@ class Manager:
         if install:
             # A stale record only affects how files are classified next time.
             save_records(pack_dir, [(files, self.library.pinned_key(pinned))], asked=resolve_conflicts is not None)
+        # The change is complete here, so a history problem can't undo it.
+        self._record_pin_change_history(pack_id, previous, pinned)
 
     def _plan_carried_files(
         self, pack_id: str, previous: PinnedMod | None, guid: str, extracted: Path | None,
@@ -2287,6 +2426,8 @@ class Manager:
                 raise ValueError("No plugins imported. Skipped:\n\n" + "\n\n".join(scan.skipped_plugins))
             raise FileNotFoundError(f"No BepInEx plugins found in {plugins_dir}")
         pack = self.packs.create(pack_name)
+        import_stamp = utc_timestamp()
+        imported_history: list[PackHistoryEntry] = []
         for plugin in discovered:
             if progress:
                 progress(f"Importing {plugin.name} ({plugin.guid} {plugin.version})…")
@@ -2310,8 +2451,23 @@ class Manager:
                     enabled=True,
                     plugin_folders=folders,
                     version_raw=plugin.version_raw,
+                    added_at=import_stamp,
                 ),
             )
+            imported_history.append(
+                PackHistoryEntry(
+                    timestamp=import_stamp,
+                    action="added",
+                    guid=plugin.guid,
+                    mod_name=self.mod_display_name(
+                        plugin.guid,
+                        plugin_folders=folders,
+                        repo=plugin.repo,
+                    ),
+                    to_version=plugin.version_raw or plugin.version,
+                )
+            )
+        record_pack_history_batch(self.packs.pack_dir(pack.id), imported_history)
         self.prepare_pack(pack.id, progress=progress)
         if game_dir is not None:
             _copy_matching_configs(

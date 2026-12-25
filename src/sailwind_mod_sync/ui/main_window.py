@@ -51,7 +51,7 @@ from sailwind_mod_sync.game.saves import inspect_saves_zip
 from sailwind_mod_sync.library.special_mods import tied_guids
 from sailwind_mod_sync.library.store import artifact_source
 from sailwind_mod_sync.log_export import export_logs
-from sailwind_mod_sync.manager import Manager
+from sailwind_mod_sync.manager import ChangeCancelled, Manager
 from sailwind_mod_sync.models import PinnedMod, version_id
 from sailwind_mod_sync.packs.dependencies import DependencyPlan
 from sailwind_mod_sync.packs.modpack import BulkRollbackError
@@ -73,6 +73,7 @@ from sailwind_mod_sync.ui.launch_splash import LaunchSplash
 from sailwind_mod_sync.ui.library_view import format_size
 from sailwind_mod_sync.ui.links import help_text_to_html, open_web_url
 from sailwind_mod_sync.ui.mod_details_dialog import ModDetailsDialog
+from sailwind_mod_sync.ui.pack_history_dialog import PackHistoryDialog
 from sailwind_mod_sync.ui.missing_mods_dialog import MissingModsWarningDialog
 from sailwind_mod_sync.ui.pack_view import PackView
 from sailwind_mod_sync.ui.primary_plugin_dialog import ask_primary_plugin
@@ -237,6 +238,7 @@ class MainWindow(QMainWindow):
         self._prefetch_timer.setSingleShot(True)
         self._prefetch_timer.timeout.connect(self._run_pending_plugin_prefetch)
         self._gui_call = GuiCall(self)
+        self.manager.confirm_deferred = lambda *args: bool(self._gui_call(self._ask_deferred_update, *args))
 
         self._updates_hint = QLabel(self.statusBar())
         self._updates_hint.setStyleSheet(UPDATES_HINT_STYLE)
@@ -318,6 +320,7 @@ class MainWindow(QMainWindow):
         self.pack_view.bulk_enabled.connect(self._set_all_mods_enabled)
         self.pack_view.toggle_enabled.connect(self._toggle_mod)
         self.pack_view.update_requested.connect(self._update_mod)
+        self.pack_view.preference_requested.connect(self._set_update_preference)
         self.pack_view.update_all_requested.connect(self._update_all_mods)
         self.pack_view.download_requested.connect(self._download_mod)
         self.pack_view.import_requested.connect(self._import_missing_mod)
@@ -327,6 +330,8 @@ class MainWindow(QMainWindow):
         self.pack_view.remove_requested.connect(self._remove_mod)
         self.pack_view.version_requested.connect(self._set_pack_mod_version)
         self.pack_view.browse_versions_requested.connect(self._browse_pack_mod_versions)
+        self.pack_view.history_requested.connect(self._show_pack_history)
+        self.pack_view.mod_history_requested.connect(self._show_mod_history)
         self.catalog_view.install_requested.connect(self._install_from_catalog)
         self.catalog_view.refresh_clicked.connect(self._refresh_catalog)
         self.catalog_view.add_repo_clicked.connect(self._add_catalog_repo)
@@ -1638,6 +1643,26 @@ class MainWindow(QMainWindow):
             return
         self._set_pack_mod_version(target_guid, chosen[0], chosen[1], repo=source)
 
+    def _ask_deferred_update(self, pack: str, guid: str, version: str) -> bool:
+        answer = QMessageBox.question(
+            QApplication.activeModalWidget() or self, "Deferred dependency",
+            f"Another mod wants to update {self.manager.mod_display_name(guid)} to {version} in {pack}. "
+            "You deferred this update. Allow it this time?",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No, QMessageBox.StandardButton.No,
+        )
+        return answer == QMessageBox.StandardButton.Yes
+
+    @_unless_bulk_running
+    def _set_update_preference(self, guid: str, skipped: str, paused: bool) -> None:
+        pack_id = self.current_pack_id()
+        if not pack_id or self._busy:
+            return
+        try:
+            self.manager.set_update_preference(pack_id, guid, skipped, paused)
+        except (OSError, ValueError, RuntimeError) as exc:
+            QMessageBox.critical(self, "Could not save update preference", str(exc))
+        self._reload_views()
+
     @_unless_bulk_running
     def _update_mod(self, guid: str) -> None:
         pack_id = self.current_pack_id()
@@ -1817,9 +1842,11 @@ class MainWindow(QMainWindow):
                 return
             if answer:
                 targets.extend(dependents)
+        names = {mod.guid: self.manager.mod_display_name(mod.guid, plugin_folders=list(mod.plugin_folders), repo=mod.repo)
+                 for mod in self.manager.packs.get(pack_id).mods}
         for target in targets:
             try:
-                self.manager.packs.remove_mod(pack_id, target)
+                self.manager.packs.remove_mod(pack_id, target, names=names)
             except BulkRollbackError as exc:
                 QMessageBox.warning(self, "Could not remove mod", str(exc))
                 break
@@ -1913,6 +1940,9 @@ class MainWindow(QMainWindow):
                     resolve_conflicts=self._resolve_file_conflicts,
                     resolve_unowned_folders=self._resolve_unowned_folders,
                 )
+            except ChangeCancelled:
+                self._reload_views()
+                return
             except Exception as exc:
                 QMessageBox.warning(self, "Could not change version", str(exc))
                 self._reload_views()
@@ -2159,7 +2189,12 @@ class MainWindow(QMainWindow):
         self._open_mod_details(details)
 
     def _open_mod_details(self, details) -> None:
-        dialog = ModDetailsDialog(details, self)
+        pack_id = self.current_pack_id()
+        on_history = (
+            (lambda: self._show_mod_history(details.guid, mod_name=details.name or details.guid, parent=dialog))
+            if pack_id else None
+        )
+        dialog = ModDetailsDialog(details, self, on_history=on_history)
         repo = details.repo
 
         def work(progress):
@@ -2167,6 +2202,25 @@ class MainWindow(QMainWindow):
 
         if repo:
             dialog.start_remote(work)
+        dialog.exec()
+
+    def _show_pack_history(self) -> None:
+        pack_id = self.current_pack_id()
+        if not pack_id:
+            return
+        pack = self.manager.packs.get(pack_id)
+        entries = self.manager.pack_history(pack_id)
+        dialog = PackHistoryDialog(pack.name, entries, parent=self)
+        dialog.exec()
+
+    def _show_mod_history(self, guid: str, *, mod_name: str = "", parent: QWidget | None = None) -> None:
+        pack_id = self.current_pack_id()
+        if not pack_id:
+            return
+        pack = self.manager.packs.get(pack_id)
+        entries = self.manager.pack_history(pack_id, guid=guid)
+        label = mod_name or self.manager.mod_display_name(guid)
+        dialog = PackHistoryDialog(pack.name, entries, mod_name=label, parent=parent or self)
         dialog.exec()
 
     @_unless_bulk_running
