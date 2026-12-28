@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from dataclasses import replace
 from datetime import datetime
 from functools import wraps
 import logging
@@ -16,6 +15,7 @@ from PySide6.QtWidgets import (
     QApplication,
     QCheckBox,
     QDialog,
+    QDialogButtonBox,
     QComboBox,
     QFileDialog,
     QHBoxLayout,
@@ -48,11 +48,13 @@ from sailwind_mod_sync.game.proton import (
     set_prefix_winhttp_override,
 )
 from sailwind_mod_sync.game.saves import inspect_saves_zip
+from sailwind_mod_sync.game.wait_window import game_process_running
 from sailwind_mod_sync.library.special_mods import tied_guids
 from sailwind_mod_sync.library.store import artifact_source
 from sailwind_mod_sync.log_export import export_logs
-from sailwind_mod_sync.manager import Manager
+from sailwind_mod_sync.manager import ChangeCancelled, Manager
 from sailwind_mod_sync.models import PinnedMod, version_id
+from sailwind_mod_sync.packs.config_files import copy_settings, plan_copy
 from sailwind_mod_sync.packs.dependencies import DependencyPlan
 from sailwind_mod_sync.packs.modpack import BulkRollbackError
 from sailwind_mod_sync.packs.plugin_files import FileConflict
@@ -60,6 +62,8 @@ from sailwind_mod_sync.packs.share import DISCORD_MESSAGE_LIMIT, parse_share_tex
 from sailwind_mod_sync.readme import fetch_readme_page
 from sailwind_mod_sync.ui.associate_dialog import AssociateCatalogDialog, AssociateTarget
 from sailwind_mod_sync.ui.catalog_view import CatalogView
+from sailwind_mod_sync.ui.config_view import ConfigView, file_guid
+from sailwind_mod_sync.ui.copy_settings_dialog import CopySettingsDialog, CopyTarget
 from sailwind_mod_sync.ui.downloads_window import DownloadsWindow
 from sailwind_mod_sync.ui.hidden_mods_dialog import HiddenModsDialog
 from sailwind_mod_sync.ui.background_indicator import BackgroundIndicator
@@ -73,6 +77,7 @@ from sailwind_mod_sync.ui.launch_splash import LaunchSplash
 from sailwind_mod_sync.ui.library_view import format_size
 from sailwind_mod_sync.ui.links import help_text_to_html, open_web_url
 from sailwind_mod_sync.ui.mod_details_dialog import ModDetailsDialog
+from sailwind_mod_sync.ui.pack_history_dialog import PackHistoryDialog
 from sailwind_mod_sync.ui.missing_mods_dialog import MissingModsWarningDialog
 from sailwind_mod_sync.ui.pack_view import PackView
 from sailwind_mod_sync.ui.primary_plugin_dialog import ask_primary_plugin
@@ -205,10 +210,13 @@ class _ModChangeBridge(TaskBridge):
 
 
 class MainWindow(QMainWindow):
+    _plugins_read = Signal(str, object)
+
     def __init__(self, manager: Manager) -> None:
         super().__init__()
         self.manager = manager
         self.setWindowTitle(f"{APP_NAME} {APP_VERSION}")
+        self.setAcceptDrops(True)
         self.resize(1200, 760)
         self._single_input_filter_installed = False
         self._bulk_pack_id: str | None = None
@@ -226,6 +234,7 @@ class MainWindow(QMainWindow):
         self._quitting = False
         self._game_watcher = GameExitWatcher(self)
         self._game_watcher.exited.connect(self._return_from_tray)
+        self._shown_pack_id: str | None = None
         self._mod_scan_running = False
         self._mod_scan_done_at = float("-inf")
         self._mod_scan_bridge: TaskBridge | None = None
@@ -233,10 +242,18 @@ class MainWindow(QMainWindow):
         self._pending_catalog: list | None = None
         self._library_view_dirty = True
         self._pending_prefetch_pack_id: str | None = None
+        self._reading_plugins = set()
+        self._plugin_generation = 0
+        self._inventory = None
+        self._plugins_read.connect(self._pack_plugins_read, Qt.ConnectionType.QueuedConnection)
         self._prefetch_timer = QTimer(self)
         self._prefetch_timer.setSingleShot(True)
         self._prefetch_timer.timeout.connect(self._run_pending_plugin_prefetch)
+        self._reading_plugins: set[str] = set()
+        self._edit_when_ready = ""
+        self._plugins_read.connect(self._pack_plugins_read, Qt.ConnectionType.QueuedConnection)
         self._gui_call = GuiCall(self)
+        self.manager.confirm_deferred = lambda *args: bool(self._gui_call(self._ask_deferred_update, *args))
 
         self._updates_hint = QLabel(self.statusBar())
         self._updates_hint.setStyleSheet(UPDATES_HINT_STYLE)
@@ -311,6 +328,10 @@ class MainWindow(QMainWindow):
 
         self.pack_view = PackView()
         self.catalog_view = CatalogView()
+        self.config_view = ConfigView()
+        self.config_view.message.connect(self.statusBar().showMessage)
+        self.config_view.copy_requested.connect(self._choose_settings_to_copy)
+        self.pack_view.edit_config_requested.connect(self._edit_mod_config)
         self.catalog_view._filter.textChanged.connect(self._disable_bulk_catalog_buttons)
         self.catalog_view.hide_in_pack.toggled.connect(self._disable_bulk_catalog_buttons)
         self._downloads = DownloadsWindow(self)
@@ -318,6 +339,7 @@ class MainWindow(QMainWindow):
         self.pack_view.bulk_enabled.connect(self._set_all_mods_enabled)
         self.pack_view.toggle_enabled.connect(self._toggle_mod)
         self.pack_view.update_requested.connect(self._update_mod)
+        self.pack_view.preference_requested.connect(self._set_update_preference)
         self.pack_view.update_all_requested.connect(self._update_all_mods)
         self.pack_view.download_requested.connect(self._download_mod)
         self.pack_view.import_requested.connect(self._import_missing_mod)
@@ -327,7 +349,10 @@ class MainWindow(QMainWindow):
         self.pack_view.remove_requested.connect(self._remove_mod)
         self.pack_view.version_requested.connect(self._set_pack_mod_version)
         self.pack_view.browse_versions_requested.connect(self._browse_pack_mod_versions)
+        self.pack_view.mod_history_requested.connect(self._show_mod_history)
         self.catalog_view.install_requested.connect(self._install_from_catalog)
+        self.catalog_view.bundle_requested.connect(self._view_bundle)
+        self.pack_view.bundled_details_requested.connect(self._bundled_details)
         self.catalog_view.refresh_clicked.connect(self._refresh_catalog)
         self.catalog_view.add_repo_clicked.connect(self._add_catalog_repo)
         self.catalog_view.remove_custom_requested.connect(self._remove_custom_catalog)
@@ -344,6 +369,7 @@ class MainWindow(QMainWindow):
 
         self.tabs = QTabWidget()
         self.tabs.addTab(self.pack_view, "Pack")
+        self.tabs.addTab(self.config_view, "Config")
         self.tabs.addTab(self.catalog_view, "Catalog")
 
         self.readme_panel = ReadmePanel(
@@ -423,6 +449,10 @@ class MainWindow(QMainWindow):
         scan_action = downloads_menu.addAction("Check for mod updates")
         scan_action.setStatusTip("Check GitHub and GitLab for newer catalog versions")
         scan_action.triggered.connect(self._scan_updates)
+        self.dependencies_action = downloads_menu.addAction("Check Dependencies")
+        self.dependencies_action.triggered.connect(self._check_dependencies)
+        self.pack_history_action = downloads_menu.addAction("Pack Event History")
+        self.pack_history_action.triggered.connect(self._show_pack_history)
         downloads_menu.addSeparator()
         open_appdata = downloads_menu.addAction("Open AppData")
         open_appdata.setStatusTip("Open the Sailwind Mod Synchronizer data folder in File Explorer")
@@ -518,6 +548,9 @@ class MainWindow(QMainWindow):
         if self._bulk_pack_id is not None:
             event.ignore()
             self.statusBar().showMessage("Wait for the mod changes to finish before closing.")
+            return
+        if not self.config_view.leave():
+            event.ignore()
             return
         self._downloads._allow_close = True
         self._downloads.close()
@@ -646,12 +679,21 @@ class MainWindow(QMainWindow):
                     packs=all_packs,
                 )
         prereleases = self.manager.config.prerelease_updates
+        self._inventory = None
+        self._package_names = display_names
+        if pack:
+            self._schedule_pack_plugin_prefetch(pack_id)
         self.pack_view.set_pack(
             pack, self.manager.catalog, missing, library_version_rows, display_names, prereleases=prereleases
         )
         self.catalog_view.set_data(
             self.manager.catalog, pack, self.manager.config.hidden_catalog_mods, prereleases=prereleases
         )
+        self.config_view.set_pack(
+            pack.name if pack else "", self._config_dir(pack_id) if pack else None
+        )
+        if pack:
+            self._schedule_pack_plugin_prefetch(pack_id)
         self.pack_view.set_other_pack_updates(
             sum(len(guids) for guids in self._other_pack_updates(pack_id).values())
         )
@@ -679,7 +721,10 @@ class MainWindow(QMainWindow):
         self._refresh_launch_buttons()
         for action in self._profile_open_actions:
             action.setEnabled(bool(self.current_pack_id()))
-        self.export_logs_action.setEnabled(bool(self.current_pack_id()) and not self._busy)
+        selected = bool(self.current_pack_id()) and not self._busy
+        self.export_logs_action.setEnabled(selected)
+        self.pack_history_action.setEnabled(selected)
+        self.dependencies_action.setEnabled(selected and not self._mod_scan_running and self.pack_view.table.rowCount() > 0)
         self.pack_view.set_actions_blocked(
             self._busy or self._mod_scan_running,
             "Checking for updates…" if self._mod_scan_running else "",
@@ -698,22 +743,116 @@ class MainWindow(QMainWindow):
         if self._bulk_pack_id is not None:
             # Also reject programmatic/accessibility changes; do not save the
             # rejected selection or show a pack different from the active task.
-            blocked = self.pack_list.blockSignals(True)
-            for row in range(self.pack_list.count()):
-                item = self.pack_list.item(row)
-                if item.data(Qt.ItemDataRole.UserRole) == self._bulk_pack_id:
-                    self.pack_list.setCurrentItem(item)
-                    break
-            self.pack_list.blockSignals(blocked)
+            self._select_pack_quietly(self._bulk_pack_id)
             return
         pack_id = self.current_pack_id()
+        shown = self._shown_pack_id
+        if pack_id != shown and self.config_view.has_changes():
+            # Background tasks can reload the views while the question is open; keep them on the pack it is about.
+            self._select_pack_quietly(shown)
+            if not self.config_view.leave():
+                # A click finishes selecting its row after this returns.
+                QTimer.singleShot(0, lambda: self._select_pack_quietly(shown))
+                return
+            self._select_pack_quietly(pack_id)
+        if pack_id != shown:
+            self._edit_when_ready = ""
+        self._shown_pack_id = pack_id
         if pack_id:
             self.manager.config.last_pack_id = pack_id
             self.manager.save_config()
-            self._schedule_pack_plugin_prefetch(pack_id)
         self._reload_views()
 
+    def _select_pack_quietly(self, pack_id: str | None) -> None:
+        blocked = self.pack_list.blockSignals(True)
+        for row in range(self.pack_list.count()):
+            item = self.pack_list.item(row)
+            if item.data(Qt.ItemDataRole.UserRole) == pack_id:
+                self.pack_list.setCurrentItem(item)
+                break
+        self.pack_list.blockSignals(blocked)
+
+    def _edit_mod_config(self, guid: str) -> None:
+        pack_id = self.current_pack_id()
+        if not pack_id:
+            return
+        reading = self._prefetch_timer.isActive() or pack_id in self._reading_plugins
+        if reading or not self.config_view.is_ready():
+            self._edit_when_ready = guid
+            self.tabs.setCurrentWidget(self.config_view)
+            return
+        if self.config_view.show_mod(guid):
+            self.tabs.setCurrentWidget(self.config_view)
+            return
+        QMessageBox.information(
+            self, "No settings yet",
+            f"{self.manager.mod_display_name(guid)} has no settings file in this pack. "
+            "Mods that have settings create the file the first time you play.",
+        )
+
+    @_unless_bulk_running
+    def _choose_settings_to_copy(self, settings: list, checked: bool) -> None:
+        source_id = self.current_pack_id()
+        others = [pack for pack in self.manager.packs.list_packs() if pack.id != source_id]
+        if not source_id or not others:
+            QMessageBox.information(self, "Copy settings", "Create another pack to copy settings to.")
+            return
+        source = self.manager.packs.get(source_id).name
+        files = {file.path.name: file for file in self.config_view.files()}
+        guids = {name: file_guid(file).casefold() for name, file in files.items()}
+
+        def has_mod(pack_id: str):
+            owners = self.manager.plugin_owners(pack_id)
+            return lambda name: guids[name] == "bepinex" or guids[name] in owners
+
+        def compare(progress):
+            targets = []
+            for pack in others:
+                writes, without = plan_copy(self._config_dir(pack.id), settings, has_mod(pack.id))
+                differing = {(setting.file, *setting.key) for group in writes.values() for setting in group}
+                targets.append(CopyTarget(pack.id, pack.name, differing, set(without)))
+            return targets
+
+        def choose(targets):
+            self.statusBar().clearMessage()
+            dialog = CopySettingsDialog(
+                source, settings, {name: file.name for name, file in files.items()}, targets, self, checked=checked,
+            )
+            if not dialog.exec():
+                return
+            if game_process_running():
+                QMessageBox.warning(
+                    self, "Close Sailwind first",
+                    "Sailwind is open and could overwrite these settings. Close it, then copy again.",
+                )
+                return
+            chosen, pack_ids = dialog.settings(), dialog.pack_ids()
+            names = {pack.id: pack.name for pack in others}
+
+            def copy(progress):
+                return [(names[pack_id], copy_settings(self._config_dir(pack_id), chosen, has_mod(pack_id)))
+                        for pack_id in pack_ids]
+
+            self._run(copy, self._settings_copied, "Copying settings…")
+
+        self._run(compare, choose, "Comparing settings…")
+
+    def _settings_copied(self, results) -> None:
+        changed = [(name, result.changed) for name, result in results if result.changed]
+        summary = (
+            "Copied settings: " + ", ".join(f"{count} changed in {name}" for name, count in changed)
+            if changed else "No settings needed to change"
+        )
+        failed = [f"{name}: {line}" for name, result in results for line in result.failed]
+        if failed:
+            QMessageBox.warning(self, "Could not copy every setting", "\n".join(failed))
+        self.statusBar().showMessage(summary)
+
+    def _config_dir(self, pack_id: str) -> Path:
+        return self.manager.packs.plugins_dir(pack_id).parent / "config"
+
     def _schedule_pack_plugin_prefetch(self, pack_id: str) -> None:
+        self._plugin_generation += 1
         self._pending_prefetch_pack_id = pack_id
         self._prefetch_timer.start(250)
 
@@ -722,10 +861,40 @@ class MainWindow(QMainWindow):
         self._pending_prefetch_pack_id = None
         if self._quitting or not pack_id:
             return
+        if pack_id in self._reading_plugins:
+            self._schedule_pack_plugin_prefetch(pack_id)
+            return
+        self._reading_plugins.add(pack_id)
+        generation = self._plugin_generation
+
+        def read() -> None:
+            try:
+                owners = self.manager.plugin_inventory(self.manager.packs.get(pack_id))
+            except Exception:
+                log.exception("Could not read the plugins of %s", pack_id)
+                owners = None
+            if isValid(self):
+                self._plugins_read.emit(pack_id, (generation, owners))
+
         # Reading every mod's DLLs takes seconds in a large pack; do it after the UI paints so removing/disabling doesn't wait.
-        threading.Thread(
-            target=self.manager.read_pack_plugins, args=(pack_id,), name="sailwind-mod-sync-plugins", daemon=True,
-        ).start()
+        threading.Thread(target=read, name="sailwind-mod-sync-plugins", daemon=True).start()
+
+    def _pack_plugins_read(self, pack_id: str, result) -> None:
+        self._reading_plugins.discard(pack_id)
+        generation, inventory = result if isinstance(result, tuple) else (self._plugin_generation, result)
+        if pack_id != self.current_pack_id() or generation != self._plugin_generation:
+            return
+        if inventory is not None:
+            self._inventory = inventory
+            self.config_view.set_owners(inventory.owners())
+            bundles = inventory.children()
+            self.pack_view.set_bundles(bundles)
+            self.catalog_view.set_bundles(inventory, self._package_names)
+        elif not self.config_view.is_ready():
+            self.config_view.set_owners({mod.guid.casefold(): mod.guid for mod in self.manager.packs.get(pack_id).mods})
+        wanted, self._edit_when_ready = self._edit_when_ready, ""
+        if wanted and self.tabs.currentWidget() is self.config_view:
+            self._edit_mod_config(wanted)
 
     @_unless_bulk_running
     def _open_settings(self) -> None:
@@ -895,6 +1064,9 @@ class MainWindow(QMainWindow):
         if not isinstance(payload, Path):
             QMessageBox.warning(self, "Update failed", "The update payload was not a folder.")
             return
+        if not self.config_view.leave():
+            self.statusBar().showMessage("Update cancelled")
+            return
         if not restarts_after_update():
             QMessageBox.information(
                 self,
@@ -929,6 +1101,8 @@ class MainWindow(QMainWindow):
     def _duplicate_pack(self) -> None:
         pack_id = self.current_pack_id()
         if not pack_id:
+            return
+        if not self.config_view.leave():
             return
         source = self.manager.packs.get(pack_id)
         name, ok = QInputDialog.getText(self, "Duplicate ModPack", "Name:", text=f"{source.name} copy")
@@ -1068,6 +1242,8 @@ class MainWindow(QMainWindow):
         pack_id = self.current_pack_id()
         if not pack_id:
             return
+        if not self.config_view.leave():
+            return
         pack = self.manager.packs.get(pack_id)
         dialog = ExportDialog(pack.name, parent=self)
         if dialog.exec() != QDialog.DialogCode.Accepted:
@@ -1129,7 +1305,7 @@ class MainWindow(QMainWindow):
 
         self._run(work, self._imported, "Importing ModPack…")
 
-    def _imported(self, pack) -> None:
+    def _imported(self, pack, *, check: bool = True) -> None:
         self.manager.config.last_pack_id = pack.id
         self.manager.save_config()
         self._reload_packs(select_id=pack.id)
@@ -1142,20 +1318,33 @@ class MainWindow(QMainWindow):
         else:
             self.statusBar().showMessage(f"Imported {pack.name}")
 
-    def _add_imported_dependencies(self, pack_id: str, name: str, guids: list[str]) -> None:
-        """Turn on what imported mods need, and offer to add what is missing; the import itself is done."""
-        plan = self.manager.imported_dependency_plan(pack_id, guids)
-        if not plan:
-            return
-        add = not plan.asks or self._ask_dependencies(plan, name, imported=True)
-        self._run(
-            lambda progress: self.manager.apply_dependency_plan(
-                pack_id, plan, add=add, progress=progress, resolve_conflicts=self._resolve_file_conflicts,
+        if check:
+            self._add_imported_dependencies(pack.id, pack.name, [pin.guid for pin in pack.mods])
+
+    @_unless_bulk_running
+    def _check_dependencies(self) -> None:
+        if pack_id := self.current_pack_id():
+            self._add_imported_dependencies(pack_id, self.manager.packs.get(pack_id).name, None)
+
+    def _add_imported_dependencies(self, pack_id: str, name: str, guids: list[str] | None) -> None:
+        def check(progress):
+            plan = self.manager.imported_dependency_plan(pack_id, guids)
+            if not plan:
+                return True
+            self.manager.review_dependencies(
+                pack_id, plan, lambda p: self._gui_call(self._ask_dependencies, p, name, True),
+                progress=progress, resolve_conflicts=self._resolve_file_conflicts,
                 resolve_unowned_folders=self._resolve_unowned_folders,
-            ),
-            lambda _r: QTimer.singleShot(0, self._reload_views),
-            f"Adding the mods {name} needs…",
-        )
+            )
+            return not self.manager.imported_dependency_plan(pack_id, guids)
+
+        def finished(clean):
+            self._reload_views()
+            if guids is None or not clean:
+                message = "No missing dependencies found" if clean else "Some dependencies are unresolved"
+                self.statusBar().showMessage(f"{name} · {message}")
+
+        self._run(check, finished, f"Checking dependencies for {name}…")
 
     @_unless_bulk_running
     def _import_game_plugins(self) -> None:
@@ -1178,7 +1367,7 @@ class MainWindow(QMainWindow):
 
     def _game_plugins_imported(self, result) -> None:
         pack = result.pack
-        self._imported(pack)
+        self._imported(pack, check=False)
         if result.skipped_plugins:
             QMessageBox.warning(
                 self,
@@ -1188,6 +1377,8 @@ class MainWindow(QMainWindow):
             )
         pack = self.manager.packs.get(pack.id)
         self._offer_catalog_association(list(pack.mods), pack_id=pack.id)
+        pack = self.manager.packs.get(pack.id)
+        self._add_imported_dependencies(pack.id, pack.name, [pin.guid for pin in pack.mods])
 
     @_unless_bulk_running
     def _backup_bepinex(self) -> None:
@@ -1267,6 +1458,7 @@ class MainWindow(QMainWindow):
         self._run(work, self._bepinex_restored, f"Restoring {archive.name}…")
 
     def _bepinex_restored(self, result) -> None:
+        self.config_view.refresh()
         self.statusBar().showMessage(f"Restored {result.file_count} files to {result.dest}")
         QMessageBox.information(
             self,
@@ -1638,6 +1830,26 @@ class MainWindow(QMainWindow):
             return
         self._set_pack_mod_version(target_guid, chosen[0], chosen[1], repo=source)
 
+    def _ask_deferred_update(self, pack: str, guid: str, version: str) -> bool:
+        answer = QMessageBox.question(
+            QApplication.activeModalWidget() or self, "Deferred dependency",
+            f"Another mod wants to update {self.manager.mod_display_name(guid)} to {version} in {pack}. "
+            "You deferred this update. Allow it this time?",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No, QMessageBox.StandardButton.No,
+        )
+        return answer == QMessageBox.StandardButton.Yes
+
+    @_unless_bulk_running
+    def _set_update_preference(self, guid: str, skipped: str, paused: bool) -> None:
+        pack_id = self.current_pack_id()
+        if not pack_id or self._busy:
+            return
+        try:
+            self.manager.set_update_preference(pack_id, guid, skipped, paused)
+        except (OSError, ValueError, RuntimeError) as exc:
+            QMessageBox.critical(self, "Could not save update preference", str(exc))
+        self._reload_views()
+
     @_unless_bulk_running
     def _update_mod(self, guid: str) -> None:
         pack_id = self.current_pack_id()
@@ -1645,7 +1857,7 @@ class MainWindow(QMainWindow):
             return
         self._run(
             lambda progress: self.manager.update_mod(
-                pack_id, guid, progress=progress, resolve_conflicts=self._resolve_file_conflicts,
+                pack_id, guid, progress=progress, resolve_dependencies=self._resolve_dependencies, resolve_conflicts=self._resolve_file_conflicts,
             ),
             lambda _r: QTimer.singleShot(0, self._reload_views),
             f"Updating {guid}…",
@@ -1661,7 +1873,7 @@ class MainWindow(QMainWindow):
         version_raw = pinned.version_raw or pinned.version
         self._run(
             lambda progress: self.manager.set_pack_mod_version(
-                pack_id, guid, pinned.version, version_raw, progress=progress,
+                pack_id, guid, pinned.version, version_raw, progress=progress, resolve_dependencies=self._resolve_dependencies,
                 resolve_conflicts=self._resolve_file_conflicts,
                 resolve_unowned_folders=self._resolve_unowned_folders,
             ),
@@ -1700,7 +1912,7 @@ class MainWindow(QMainWindow):
             for target, items in targets.items():
                 pack_name = names.get(target, "")
                 done, failed = self.manager.update_mods(
-                    target, items, progress=progress,
+                    target, items, progress=progress, resolve_dependencies=self._resolve_dependencies,
                     resolve_conflicts=lambda conflicts, name=pack_name: self._gui_call(
                         self._ask_file_conflicts, conflicts, name,
                     ) or set(),
@@ -1737,7 +1949,7 @@ class MainWindow(QMainWindow):
         """Ask on the GUI thread whether to add what ``plan`` needs: True adds it, False skips it, None cancels."""
         return self._gui_call(self._ask_dependencies, plan)
 
-    def _ask_dependencies(self, plan: DependencyPlan, name: str = "", *, imported: bool = False) -> bool | None:
+    def _ask_dependencies(self, plan: DependencyPlan, name: str = "", imported: bool = False) -> bool | None:
         waiting = self._progress_timer.isActive()
         self._progress_timer.stop()
         try:
@@ -1804,7 +2016,7 @@ class MainWindow(QMainWindow):
                 self._progress_timer.start(PROGRESS_DIALOG_DELAY_MS)
 
     @_unless_bulk_running
-    def _remove_mod(self, guid: str) -> None:
+    def _remove_mod(self, guid: str, *, review=True) -> None:
         pack_id = self.current_pack_id()
         if not pack_id:
             return
@@ -1812,21 +2024,25 @@ class MainWindow(QMainWindow):
         tied = {partner.casefold() for partner in tied_guids(guid)}
         dependents = [item for item in self.manager.dependents(pack_id, guid) if item.casefold() not in tied]
         if dependents:
+            if review and self._offer_replacement(pack_id, guid, "remove"):
+                return
             answer = self._ask_dependents(guid, dependents, "Remove")
             if answer is None:
                 return
             if answer:
                 targets.extend(dependents)
+        names = {mod.guid: self.manager.mod_display_name(mod.guid, plugin_folders=list(mod.plugin_folders), repo=mod.repo)
+                 for mod in self.manager.packs.get(pack_id).mods}
         for target in targets:
             try:
-                self.manager.packs.remove_mod(pack_id, target)
+                self.manager.packs.remove_mod(pack_id, target, names=names)
             except BulkRollbackError as exc:
                 QMessageBox.warning(self, "Could not remove mod", str(exc))
                 break
         self._reload_views()
 
     @_unless_bulk_running
-    def _toggle_mod(self, guid: str, enabled: bool) -> None:
+    def _toggle_mod(self, guid: str, enabled: bool, *, review=True) -> None:
         pack_id = self.current_pack_id()
         if not pack_id:
             return
@@ -1840,6 +2056,8 @@ class MainWindow(QMainWindow):
             if item.casefold() not in tied
         ]
         if dependents:
+            if review and self._offer_replacement(pack_id, guid, "disable"):
+                return
             answer = self._ask_dependents(guid, dependents, "Disable")
             if answer is None:
                 # The checkbox already shows the click; put it back.
@@ -1849,32 +2067,60 @@ class MainWindow(QMainWindow):
                 also = dependents
         self._start_mod_changes(pack_id, False, guid=guid, also=also)
 
+    def _offer_replacement(self, pack_id: str, guid: str, operation: str) -> bool:
+        plan = self.manager.departure_plan(pack_id, guid)
+        if not plan:
+            return False
+        self.pack_view.refresh_enabled(self.manager.packs.get(pack_id))
+        title = f"{operation.title()} {self.manager.mod_display_name(guid)}"
+        if plan.problems or plan.missing:
+            title += " — no verified replacement available"
+        else:
+            title += " and keep dependent mods working?"
+
+        def work(progress):
+            return self.manager.change_bundle(
+                pack_id, plan, operation, lambda p: self._gui_call(self._ask_dependencies, p, title),
+                progress=progress, resolve_conflicts=self._resolve_file_conflicts,
+                resolve_unowned_folders=self._resolve_unowned_folders,
+            )
+
+        def finished(changed):
+            if changed is not False or pack_id != self.current_pack_id():
+                self._reload_views()
+            elif operation == "remove":
+                self._remove_mod(guid, review=False)
+            else:
+                self._toggle_mod(guid, False, review=False)
+
+        self._run(work, finished, title)
+        return True
+
     def _enable_mod(self, pack_id: str, guid: str) -> None:
         """Turn ``guid`` on, asking whether to turn on what it needs too and to add what is missing."""
         pin = self.manager.packs.get(pack_id).find_mod(guid)
         plan = self.manager.dependency_plan(pack_id, guid, self.manager.library.pinned_key(pin))
-        name = self.manager.mod_display_name
         tied = {partner.casefold() for partner in tied_guids(guid)}
-        ask_enable = [item for item in plan.enable if item.casefold() not in tied]
-        if ask_enable and not ask_enable_required(name(guid), [name(item) for item in ask_enable], self):
-            plan = replace(plan, enable=[item for item in plan.enable if item.casefold() in tied])
-        add = self._ask_dependencies(plan) if plan.asks else False
-        if add is None:
-            # The checkbox already shows the click; put it back.
-            self.pack_view.refresh_enabled(self.manager.packs.get(pack_id))
-            return
-        if not add:
-            self._start_mod_changes(pack_id, True, guid=guid, also=plan.enable)
+        also = [g for g in plan.enable if g.casefold() not in tied]
+        name = self.manager.mod_display_name
+        if not (also or plan.disable or plan.download or plan.update or plan.problems or plan.missing):
+            self._start_mod_changes(pack_id, True, guid=guid)
             return
 
         def work(progress):
-            self.manager.apply_dependency_plan(
-                pack_id, plan, progress=progress, resolve_conflicts=self._resolve_file_conflicts,
-                resolve_unowned_folders=self._resolve_unowned_folders,
-            )
-            self.manager.set_mod_enabled(pack_id, guid, True, resolve_conflicts=self._resolve_file_conflicts)
+            with self.manager.packs.changes(pack_id):
+                def ask(review):
+                    if review.enable and not (review.disable or review.download or review.update or review.problems or review.missing):
+                        return self._gui_call(ask_enable_required, name(guid), [name(g) for g in also], self)
+                    return self._resolve_dependencies(review)
 
-        self._run(work, lambda _r: QTimer.singleShot(0, self._reload_views), f"Adding the mods {guid} needs…")
+                self.manager.review_dependencies(
+                    pack_id, plan, ask, progress=progress,
+                    resolve_conflicts=self._resolve_file_conflicts, resolve_unowned_folders=self._resolve_unowned_folders,
+                )
+                self.manager.set_mod_enabled(pack_id, guid, True, resolve_conflicts=self._resolve_file_conflicts)
+
+        self._run(work, lambda _r: self._reload_views(), f"Checking dependencies for {guid}…")
 
     def _ask_dependents(self, guid: str, dependents: list[str], action: str) -> bool | None:
         name = self.manager.mod_display_name
@@ -1906,13 +2152,16 @@ class MainWindow(QMainWindow):
             return
         key = library.artifact_key(guid, version, repo or (pinned.repo if pinned else ""))
         # Pinning a downloaded copy is quick enough to do here, unless a new mod needs other mods first.
-        if library.has_mod(guid, key) and (pinned is not None or not self.manager.dependency_plan(pack_id, guid, key)):
+        if library.has_mod(guid, key) and (pinned is not None and not pinned.enabled or not self.manager.dependency_plan(pack_id, guid, key)):
             try:
                 pinned = self.manager.set_pack_mod_version(
                     pack_id, guid, version, version_raw or version, repo=repo,
                     resolve_conflicts=self._resolve_file_conflicts,
                     resolve_unowned_folders=self._resolve_unowned_folders,
                 )
+            except ChangeCancelled:
+                self._reload_views()
+                return
             except Exception as exc:
                 QMessageBox.warning(self, "Could not change version", str(exc))
                 self._reload_views()
@@ -2069,13 +2318,16 @@ class MainWindow(QMainWindow):
         associated = 0
         for choice in dialog.choices():
             try:
-                self.manager.associate_mod(
+                new_guid = self.manager.associate_mod(
                     choice.guid,
                     choice.version,
                     catalog_entry=choice.entry,
                     repo=choice.repo,
                     pack_id=pack_id,
                 )
+                for pin in pins:
+                    if pin.guid == choice.guid:
+                        pin.guid = new_guid
                 associated += 1
             except Exception as exc:
                 QMessageBox.warning(self, "Could not associate", str(exc))
@@ -2142,6 +2394,37 @@ class MainWindow(QMainWindow):
             f"{guid} is not in the catalog. Use Add Repository to link it to a GitHub repository.",
         )
 
+    def _view_bundle(self, guid: str) -> None:
+        self.tabs.setCurrentWidget(self.pack_view)
+        self.pack_view.reveal_bundle(guid)
+
+    def _bundled_details(self, guid: str, plugin) -> None:
+        if self._inventory and plugin in self._inventory.plugins.get(guid, []):
+            dialog = QDialog(self)
+            dialog.setWindowTitle("Bundled plugin")
+            dialog.resize(480, 190)
+            layout = QVBoxLayout(dialog)
+            layout.setContentsMargins(20, 16, 20, 16)
+            name = self._package_names[guid]
+            for index, text in enumerate((f"{plugin.name} {plugin.version}", plugin.guid,
+                                          f"Included with {name}. Enable, update or remove it through that mod on the Pack tab.")):
+                label = QLabel()
+                label.setTextFormat(Qt.TextFormat.PlainText)
+                label.setText(text)
+                if index == 0:
+                    font = label.font()
+                    font.setBold(True)
+                    label.setFont(font)
+                label.setWordWrap(True)
+                label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+                layout.addWidget(label)
+            layout.addStretch()
+            buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok)
+            buttons.accepted.connect(dialog.accept)
+            layout.addWidget(buttons)
+            dialog.exec()
+            dialog.deleteLater()
+
     def _show_catalog_details(self, guid: str, repo: str = "") -> None:
         try:
             details = self.manager.catalog_mod_details(guid, repo)
@@ -2159,7 +2442,20 @@ class MainWindow(QMainWindow):
         self._open_mod_details(details)
 
     def _open_mod_details(self, details) -> None:
-        dialog = ModDetailsDialog(details, self)
+        pack_id = self.current_pack_id()
+        on_history = (
+            (lambda: self._show_mod_history(details.guid, mod_name=details.name or details.guid, parent=dialog))
+            if pack_id else None
+        )
+        if self._inventory and self._inventory.pack.id == pack_id:
+            for guid, items in self._inventory.children().items():
+                pin = self._inventory.pack.find_mod(guid)
+                for item in items:
+                    if item.guid.casefold() == details.guid.casefold():
+                        label = self._package_names.get(guid, guid)
+                        state = "" if pin.enabled else " (disabled)"
+                        details.included_with.append(f"{label} {pin.version} Â· {item.version}{state}")
+        dialog = ModDetailsDialog(details, self, on_history=on_history)
         repo = details.repo
 
         def work(progress):
@@ -2167,6 +2463,25 @@ class MainWindow(QMainWindow):
 
         if repo:
             dialog.start_remote(work)
+        dialog.exec()
+
+    def _show_pack_history(self) -> None:
+        pack_id = self.current_pack_id()
+        if not pack_id:
+            return
+        pack = self.manager.packs.get(pack_id)
+        entries = self.manager.pack_history(pack_id)
+        dialog = PackHistoryDialog(pack.name, entries, parent=self)
+        dialog.exec()
+
+    def _show_mod_history(self, guid: str, *, mod_name: str = "", parent: QWidget | None = None) -> None:
+        pack_id = self.current_pack_id()
+        if not pack_id:
+            return
+        pack = self.manager.packs.get(pack_id)
+        entries = self.manager.pack_history(pack_id, guid=guid)
+        label = mod_name or self.manager.mod_display_name(guid)
+        dialog = PackHistoryDialog(pack.name, entries, mod_name=label, parent=parent or self)
         dialog.exec()
 
     @_unless_bulk_running
@@ -2179,6 +2494,29 @@ class MainWindow(QMainWindow):
         removed = self.manager.prune_library()
         self._reload_views()
         self.statusBar().showMessage(f"Pruned {removed} unused artifact(s)")
+
+    def _dropped_files(self, event) -> list[Path]:
+        if self._busy or self._mod_scan_running or not self.current_pack_id():
+            return []
+        urls = event.mimeData().urls()
+        if not urls or not all(url.isLocalFile() for url in urls):
+            return []
+        files = [Path(url.toLocalFile()) for url in urls]
+        if all(path.suffix.lower() in {".dll", ".zip", ".7z", ".rar"} and path.is_file() for path in files):
+            return files
+        return []
+
+    def dragEnterEvent(self, event) -> None:
+        if self._dropped_files(event):
+            event.setDropAction(Qt.DropAction.CopyAction)
+            event.accept()
+
+    def dropEvent(self, event) -> None:
+        files = self._dropped_files(event)
+        if files:
+            event.setDropAction(Qt.DropAction.CopyAction)
+            event.accept()
+            self._import_files(self.current_pack_id(), files)
 
     @_unless_bulk_running
     def _import_local_mod(self) -> None:
@@ -2194,9 +2532,11 @@ class MainWindow(QMainWindow):
         )
         if not paths:
             return
-        files = [Path(item) for item in paths]
+        self._import_files(pack_id, [Path(item) for item in paths])
 
+    def _import_files(self, pack_id: str, files: list[Path]) -> None:
         def work(progress):
+            snapshot = self.manager.plugin_inventory(self.manager.packs.get(pack_id))
             imported = []
             for path in files:
                 imported.append(self.manager.import_local_mod(
@@ -2204,10 +2544,10 @@ class MainWindow(QMainWindow):
                     resolve_unowned_folders=self._resolve_unowned_folders,
                     resolve_ambiguous_plugin=self._resolve_ambiguous_plugin,
                 ))
-            return imported
+            return imported, self.manager.affected_consumers(snapshot, {p.guid for p in imported})
 
         before = self._pinned_versions(pack_id)
-        self._run(work, lambda imported: self._local_mods_imported(imported, before), f"Importing {files[0].name}…")
+        self._run(work, lambda result: self._local_mods_imported(result[0], before, result[1]), f"Importing {files[0].name}…")
 
     @_unless_bulk_running
     def _import_missing_mod(self, guid: str) -> None:
@@ -2226,31 +2566,32 @@ class MainWindow(QMainWindow):
         file_path = Path(path)
 
         def work(progress):
-            return [self.manager.import_local_mod(
+            snapshot = self.manager.plugin_inventory(self.manager.packs.get(pack_id))
+            imported = self.manager.import_local_mod(
                 file_path, pack_id, progress=progress, guid=guid, resolve_conflicts=self._resolve_file_conflicts,
                 resolve_unowned_folders=self._resolve_unowned_folders,
-            )]
+            )
+            return [imported], self.manager.affected_consumers(snapshot, {imported.guid})
 
         before = self._pinned_versions(pack_id)
-        self._run(work, lambda imported: self._local_mods_imported(imported, before), f"Importing {file_path.name}…")
+        self._run(work, lambda result: self._local_mods_imported(result[0], before, result[1]), f"Importing {file_path.name}…")
 
     def _pinned_versions(self, pack_id: str) -> dict[str, str]:
         pack = self.manager.packs.get(pack_id)
         return {mod.guid: mod.version_raw or mod.version for mod in pack.mods} if pack else {}
 
-    def _local_mods_imported(self, imported, before: dict[str, str] | None = None) -> None:
+    def _local_mods_imported(self, imported, before: dict[str, str] | None = None, affected=()) -> None:
         self._reload_views()
         if not imported:
             return
         self.pack_view.reveal_mod(imported[-1].guid)
         previous = before or {}
         self.statusBar().showMessage("; ".join(_import_summary(item, previous.get(item.guid)) for item in imported))
-        # Mods new to the pack that the catalog recognized get the same check as adding them from the catalog.
-        recognized = [item.guid for item in imported if item.repo and item.guid not in previous]
-        if recognized and (pack_id := self.current_pack_id()):
-            name = self.manager.mod_display_name
-            self._add_imported_dependencies(pack_id, ", ".join(name(guid) for guid in recognized), recognized)
-        self._offer_catalog_association(list(imported), pack_id=self.current_pack_id())
+        pack_id = self.current_pack_id()
+        self._offer_catalog_association(list(imported), pack_id=pack_id)
+        if pack_id:
+            guids = list(dict.fromkeys([*(item.guid for item in imported), *affected]))
+            self._add_imported_dependencies(pack_id, ", ".join(map(self.manager.mod_display_name, guids)), guids)
 
     def _installed_pack_name(self) -> str | None:
         pack_id = self.manager.config.installed_pack_id
@@ -2287,6 +2628,8 @@ class MainWindow(QMainWindow):
     @_unless_bulk_running
     def _launch_installed(self) -> None:
         pack_id = self.manager.config.installed_pack_id
+        if not self.config_view.leave():
+            return
         if not self._confirm_proton_launch_option():
             return
 
@@ -2346,6 +2689,8 @@ class MainWindow(QMainWindow):
         recovery = self.manager.bulk_recovery_path(pack_id)
         if recovery is not None:
             QMessageBox.warning(self, "Profile recovery required", f"Repair this profile before playing. See {recovery}")
+            return
+        if not self.config_view.leave():
             return
         if not self._confirm_missing_mods(pack_id):
             return
@@ -2553,7 +2898,7 @@ class MainWindow(QMainWindow):
         controls = []
         if guid is None:
             controls.extend([self.pack_list, self.play_button, self.vanilla_button, self.install_button])
-            controls.extend([*self._pack_buttons, *self._bulk_actions])
+            controls.extend([*self._pack_buttons, *self._bulk_actions, self.config_view])
             for view in (self.catalog_view, self.library_view):
                 controls.extend(view.findChildren(QPushButton))
                 controls.extend(view.findChildren(QComboBox))
@@ -2574,10 +2919,21 @@ class MainWindow(QMainWindow):
         bridge.finished.connect(self._bulk_finished, queued)
         bridge.failed.connect(self._bulk_failed, queued)
         if guid is None:
-            work = lambda progress: self.manager.set_all_mods_enabled(
-                pack_id, enabled, progress, on_changed=bridge.enabled_changed.emit,
-                resolve_conflicts=self._resolve_file_conflicts,
-            )
+            def work(progress):
+                result = self.manager.set_all_mods_enabled(
+                    pack_id, enabled, progress, on_changed=bridge.enabled_changed.emit,
+                    resolve_conflicts=self._resolve_file_conflicts,
+                )
+                disabled_by_review: set[str] = set()
+                if enabled and not result[1]:
+                    plan = self.manager.imported_dependency_plan(pack_id, [p.guid for p in pack.mods])
+                    if self.manager.review_dependencies(
+                        pack_id, plan, lambda p: self._gui_call(self._ask_dependencies, p, pack.name, True),
+                        progress=progress, resolve_conflicts=self._resolve_file_conflicts,
+                        resolve_unowned_folders=self._resolve_unowned_folders,
+                    ):
+                        disabled_by_review = {p.guid for p in self.manager.packs.get(pack_id).mods if not p.enabled}
+                return result[0], result[1], disabled_by_review
         else:
             work = lambda progress: self.manager.set_mods_enabled(
                 pack_id, enabled, guids={guid, *(also or [])}, progress=progress,
@@ -2673,6 +3029,7 @@ class MainWindow(QMainWindow):
         pack = self.manager.packs.get(pack_id)
         if self.current_pack_id() == pack_id and self.pack_view.refresh_enabled(pack):
             self.catalog_view._pack = pack
+            self._schedule_pack_plugin_prefetch(pack_id)
             recovery = self.manager.bulk_recovery_path(pack_id)
             self.play_button.setEnabled(recovery is None)
             self.play_button.setToolTip(
@@ -2684,9 +3041,16 @@ class MainWindow(QMainWindow):
 
     @Slot(object)
     def _bulk_finished(self, result) -> None:
-        changed, failures = result
+        if result is None:
+            self._finish_bulk()
+            return
+        changed, failures = result[:2]
+        disabled_by_review = result[2] if len(result) > 2 else set()
         pack = self._finish_bulk()
-        requested = [mod for mod in pack.mods if self._bulk_guid is None or mod.guid == self._bulk_guid]
+        requested = [
+            mod for mod in pack.mods
+            if (self._bulk_guid is None or mod.guid == self._bulk_guid) and mod.guid not in disabled_by_review
+        ]
         success = not failures and bool(requested) and all(mod.enabled == self._bulk_target_enabled for mod in requested)
         summary = f"Changed {changed} mod(s)."
         if success:
@@ -2880,6 +3244,7 @@ class MainWindow(QMainWindow):
     def _set_views_enabled(self, enabled: bool) -> None:
         self.catalog_view.setEnabled(enabled)
         self.pack_view.setEnabled(enabled)
+        self.config_view.setEnabled(enabled)
         self._downloads.setEnabled(enabled)
 
     def _show_progress_dialog(self) -> None:
