@@ -20,17 +20,27 @@ def test_create_export_import_json(paths: AppPaths) -> None:
             guid="com.dizzy.sailwind.gamma",
             version="0.3.3",
             repo="https://github.com/foxyv/dizzy_sailwind_mods",
+            skipped_version="0.4.0",
         ),
     )
+    store.upsert_mod(pack.id, PinnedMod(guid="com.dizzy.sailwind.paused", version="1.0.0", updates_paused=True))
     dest = paths.root / "export.json"
     store.export_json(pack.id, dest)
     payload = json.loads(dest.read_text(encoding="utf-8"))
     assert payload["name"] == "Dizzy Sailing"
     assert payload["mods"][0]["guid"] == "com.dizzy.sailwind.gamma"
+    # Skipped and paused updates are the player's own choices, not part of a shared pack.
+    assert not any("skipped_version" in mod or "updates_paused" in mod for mod in payload["mods"])
+    assert store.get(pack.id).find_mod("com.dizzy.sailwind.paused").updates_paused
+    assert store.duplicate(pack.id, "Copy").find_mod("com.dizzy.sailwind.paused").updates_paused
     imported = store.import_file(dest, LibraryStore(paths))
     assert imported.id != pack.id
     assert imported.name == "Dizzy Sailing"
     assert imported.mods[0].version == "0.3.3"
+    payload["mods"][0].update(skipped_version="0.4.0", updates_paused=True)
+    dest.write_text(json.dumps(payload), encoding="utf-8")
+    received = store.import_file(dest, LibraryStore(paths))
+    assert all(not mod.skipped_version and not mod.updates_paused for mod in received.mods)
 
 
 def test_export_import_bundle(paths: AppPaths, tmp_path: Path) -> None:
@@ -51,10 +61,13 @@ def test_export_import_bundle(paths: AppPaths, tmp_path: Path) -> None:
     pack = packs.create("Bundle Pack")
     packs.upsert_mod(
         pack.id,
-        PinnedMod(guid="com.dizzy.sailwind.gamma", version="0.3.3", repo="https://github.com/foxyv/dizzy_sailwind_mods"),
+        PinnedMod(guid="com.dizzy.sailwind.gamma", version="0.3.3", repo="https://github.com/foxyv/dizzy_sailwind_mods",
+                  updates_paused=True),
     )
     dest = tmp_path / "pack.zip"
     packs.export_bundle(pack.id, dest, library)
+    with zipfile.ZipFile(dest) as zf:
+        assert "updates_paused" not in json.loads(zf.read("modpack.json"))["mods"][0]
     packs.delete(pack.id)
     library.delete_mod("com.dizzy.sailwind.gamma", "0.3.3")
     imported = packs.import_file(dest, library)
@@ -66,8 +79,8 @@ def test_export_import_bundle(paths: AppPaths, tmp_path: Path) -> None:
 def test_bundle_round_trip_keeps_coop_and_player_model_folders_apart(paths: AppPaths, tmp_path: Path) -> None:
     from plugin_metadata_fixture import coop_release_files
 
-    from sailwind_mod_sync.library.download import ensure_bundled_player_model
-    from sailwind_mod_sync.library.special_mods import COOP_GUID, COOP_REPO, PLAYER_MODEL_GUID
+    from sailwind_mod_sync.library.download import ensure_companion
+    from sailwind_mod_sync.library.special_mods import COOP_GUID, COOP_REPO, PLAYER_MODEL_GUID, PLAYER_MODEL_REPO
 
     library = LibraryStore(paths)
     release = tmp_path / "SailwindCoop-v0.6.0.zip"
@@ -78,7 +91,9 @@ def test_bundle_round_trip_keeps_coop_and_player_model_folders_apart(paths: AppP
         COOP_GUID, "0.6.0", release, version_raw="v0.6.0", repo=COOP_REPO,
         source_url="https://example/coop.zip", keep_folders=["SailwindCoop"],
     )
-    model_key = ensure_bundled_player_model(library, "0.6.0")
+    [companion] = library.companions(COOP_GUID, "0.6.0")
+    model_key = ensure_companion(library, COOP_GUID, "0.6.0", companion, version=companion.version,
+                                 version_raw=companion.version, repo=PLAYER_MODEL_REPO)
     packs = PackStore(paths)
     pack = packs.create("Co-op")
     packs.upsert_mod(pack.id, PinnedMod(guid=COOP_GUID, version="0.6.0", plugin_folders=["SailwindCoop"]))
