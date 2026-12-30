@@ -175,7 +175,10 @@ def pick_release_asset(
     repo_l = repo_name.lower()
     hints = [hint.lower() for hint in extra_hints if hint]
 
-    def score(asset: ReleaseAsset) -> int:
+    # An SDK is for mod authors, so it comes last unless the wanted mod is itself named like one.
+    wants_sdk = any("sdk" in wanted for wanted in (guid_tail, *hints))
+
+    def score(asset: ReleaseAsset) -> tuple[bool, int]:
         name = asset.name.lower()
         points = 0
         if name.endswith(".zip"):
@@ -197,7 +200,8 @@ def pick_release_asset(
             points -= 20
         if name.endswith("-sources.zip") or name.endswith("_source.zip"):
             points -= 20
-        return points
+        is_sdk = re.search(r"sdk(?![a-z])", name) is not None
+        return wants_sdk or not is_sdk, points
 
     return max(usable, key=score)
 
@@ -763,6 +767,7 @@ def _parse_graphql_release_node(node: dict) -> tuple[RemoteRelease, bool]:
         assets=assets,
         html_url=str(node.get("url") or ""),
         prerelease=bool(node.get("isPrerelease")),
+        published_at=str(node.get("publishedAt") or ""),
     )
     assets_page_info = assets_conn.get("pageInfo") if isinstance(assets_conn.get("pageInfo"), dict) else {}
     assets_incomplete = bool(assets_page_info.get("hasNextPage")) and not _has_mod_file(release)
@@ -857,6 +862,7 @@ def _parse_github_payload(data: dict) -> RemoteRelease:
         html_url=str(data.get("html_url") or ""),
         body=str(data.get("body") or ""),
         prerelease=bool(data.get("prerelease")),
+        published_at=str(data.get("published_at") or ""),
     )
 
 
@@ -890,6 +896,7 @@ def _parse_gitlab_payload(data: dict) -> RemoteRelease:
         name=str(data.get("name") or data.get("tag_name") or ""),
         assets=assets,
         html_url=str(data.get("_links", {}).get("self") or ""),
+        published_at=str(data.get("released_at") or ""),
     )
 
 
@@ -983,3 +990,99 @@ def _release_cache_path(paths: AppPaths, ref: RepoRef) -> Path:
 def _release_list_cache_path(paths: AppPaths, ref: RepoRef) -> Path:
     key = ref.full_path.replace("/", "_")
     return paths.etag_dir / f"{key}.releases.json"
+
+
+def cached_release_date(paths: AppPaths, repo: str, version: str) -> str:
+    """Recover dates for catalogs saved before update scans retained publication times."""
+    try:
+        ref = parse_repo_url(repo)
+    except ValueError:
+        return ""
+    if not ref.is_github:
+        return ""
+    wanted = version_id(version)
+    if not wanted:
+        return ""
+    for cache in (_release_cache_path(paths, ref), _release_list_cache_path(paths, ref)):
+        try:
+            data = json.loads(cache.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for item in data if isinstance(data, list) else [data]:
+            if not isinstance(item, dict) or not item.get("published_at") or item.get("draft"):
+                continue
+            release = RemoteRelease(str(item.get("tag_name") or ""), str(item.get("name") or ""), [])
+            if version_id(release_version_text(release)) == wanted:
+                return str(item["published_at"])
+    return ""
+
+
+def release_download_size(
+    release: RemoteRelease | None,
+    guid: str,
+    repo: str,
+    extra_hints: Iterable[str] = (),
+) -> int:
+    """Return the byte size of the release asset Mod Sync would download, or 0 when unavailable."""
+    if release is None or not release.assets:
+        return 0
+    try:
+        repo_name = parse_repo_url(repo).repo
+    except ValueError:
+        repo_name = (repo or "").rstrip("/").split("/")[-1]
+    try:
+        asset = pick_release_asset(release.assets, guid, repo_name, extra_hints=tuple(extra_hints))
+    except FileNotFoundError:
+        return 0
+    size = int(asset.size or 0)
+    return size if size > 0 else 0
+
+
+def cached_release_size(
+    paths: AppPaths,
+    repo: str,
+    version: str,
+    guid: str,
+    extra_hints: Iterable[str] = (),
+) -> int:
+    """Recover download sizes from local release caches or the cached release index."""
+    try:
+        canonical = canonicalize_repo_url(repo)
+        ref = parse_repo_url(canonical)
+    except ValueError:
+        return 0
+    wanted = version_id(version)
+    if not wanted:
+        return 0
+    hints = tuple(extra_hints)
+    if ref.is_github:
+        for cache in (_release_cache_path(paths, ref), _release_list_cache_path(paths, ref)):
+            try:
+                data = json.loads(cache.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            for item in data if isinstance(data, list) else [data]:
+                if not isinstance(item, dict) or item.get("draft"):
+                    continue
+                release = _parse_github_payload(item)
+                if version_id(release_version_text(release)) == wanted:
+                    size = release_download_size(release, guid, canonical, hints)
+                    if size > 0:
+                        return size
+    if paths.release_index_file.is_file():
+        try:
+            index = json.loads(paths.release_index_file.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            index = None
+        repos = index.get("repos") if isinstance(index, dict) else None
+        entry = repos.get(canonical.lower()) if isinstance(repos, dict) else None
+        if isinstance(entry, dict):
+            from sailwind_mod_sync.catalog.release_index import deserialize_release
+
+            for slot in ("stable", "prerelease"):
+                release = deserialize_release(entry.get(slot))
+                if release is not None and version_id(release_version_text(release)) == wanted:
+                    size = release_download_size(release, guid, canonical, hints)
+                    if size > 0:
+                        return size
+    return 0
