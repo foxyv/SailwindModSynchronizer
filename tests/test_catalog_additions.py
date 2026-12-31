@@ -22,6 +22,17 @@ from sailwind_mod_sync.paths import AppPaths
 # GUIDs were verified from BepInPlugin attributes in those released DLLs.
 RELEASE_LAYOUTS = [
     (
+        "JohnGilb/SailwindBoatBuilder",
+        "com.zorkinian.shipbuilder",
+        "0.3.0",
+        "ShipBuilder.zip",
+        (
+            "ShipBuilder/ShipBuilder.dll",
+            "ShipBuilder/LICENSE.txt",
+            "ShipBuilder/README.md",
+        ),
+    ),
+    (
         "alesparise/FFLParaw-Sailwind-Mod",
         "pr0skynesis.paraw",
         "v0.0.0-beta.4",

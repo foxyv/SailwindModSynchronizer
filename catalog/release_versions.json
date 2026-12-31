@@ -190,6 +190,11 @@
     "version": "0.3.2"
   },
   {
+    "guid": "com.zorkinian.shipbuilder",
+    "repo": "https://github.com/JohnGilb/SailwindBoatBuilder",
+    "version": "0.3.0"
+  },
+  {
     "guid": "DogEggz.EconomyOverhaul",
     "repo": "https://github.com/DogEggz01/EconomyOverhaul",
     "version": "1.2.4"
