@@ -228,6 +228,12 @@
     "plugin_folders": ["SailwindVirtualCrew"]
   },
   {
+    "guid": "com.zorkinian.shipbuilder",
+    "repo": "https://github.com/JohnGilb/SailwindBoatBuilder",
+    "name": "Ship Builder",
+    "plugin_folders": ["ShipBuilder"]
+  },
+  {
     "guid": "DogEggz.EconomyOverhaul",
     "repo": "https://github.com/DogEggz01/EconomyOverhaul",
     "name": "EconomyOverhaul",
