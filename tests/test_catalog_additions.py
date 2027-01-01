@@ -1107,6 +1107,170 @@ RELEASE_LAYOUTS = [
             "Smart_Lanterns/Smart_Lanterns.dll",
         ),
     ),
+    (
+        "Viking-D-Mike/BooksAndPaints",
+        "vikingdmike.booksandpaints",
+        "v1.1.0",
+        "BooksAndPaints-1.1.0.zip",
+        (
+            "plugins/BibliotecaMod.dll",
+            "plugins/pintura_bundle",
+        ),
+    ),
+    (
+        "Dixiecapt/Gallus-Refit",
+        "com.dixiecapt.sailwind.gallusholdfix",
+        "v1.6.4",
+        "GallusRefit-1.6.4-thunderstore.zip",
+        (
+            "GallusHoldFix.dll",
+            "GallusRefitSupportPatch.dll",
+            "GallusTextures/band_elm.png",
+            "OldChronianReadable/gallus",
+            "OldChronianReadable/gallus.manifest",
+        ),
+    ),
+    (
+        "Skeptic043/Sailwind-Mod-Profiler",
+        "com.skeptic043.sailwind.modprofiler",
+        "v0.2.8",
+        "SailwindModProfiler-0.2.8.zip",
+        ("BepInEx/plugins/SailwindModProfiler/SailwindModProfiler.dll",),
+    ),
+    (
+        "FluffyJesus/Realistic-Skies",
+        "com.kingcam16.realisticskies",
+        "2.3.0F-5.1",
+        "RealisticSkies.zip",
+        (
+            "RealisticSkies/RealisticSkies.dll",
+            "RealisticSkies/realisticskies",
+            "RealisticSkies/realisticskies.manifest",
+            "RealisticSkies/realisticskies_assets",
+        ),
+    ),
+    (
+        "UnpaidNPC-SD/cape-mercy",
+        "hu.lampoilisland.hordo",
+        "v0.8.1",
+        "CapeMercy-0.8.1.zip",
+        (
+            "LampOilIsland/LampOilIsland.dll",
+            "LampOilIsland/CapeMercy/cm_ground.bin",
+            "LampOilIsland/CapeMercy/cm_chart.png",
+            "LampOilIsland/CREDITS.md",
+        ),
+    ),
+    (
+        "Dixiecapt/The-Starling",
+        "dixiecapt.dispatchcutter",
+        "v0.18.0-beta",
+        "TheStarling-0.18.0-thunderstore.zip",
+        (
+            "DispatchCutter.dll",
+            "dispatch",
+            "rowboat",
+            "CREDITS.txt",
+        ),
+    ),
+    (
+        "kygj42-alt/CoffeeInBottleMod",
+        "com.sailwind.coffeeinbottle",
+        "coffee1.0.0",
+        "CoffeeInBottleMod.zip",
+        ("CoffeeInBottleMod.dll",),
+    ),
+    (
+        "DiamondMiner99/sailwind-blueprints",
+        "com.diamondminer99.shipblueprints",
+        "v0.1.1",
+        "ShipBlueprints-v0.1.1.zip",
+        ("BepInEx/plugins/ShipBlueprints/ShipBlueprints.dll",),
+    ),
+    (
+        "JohnGilb/SailwindBlackBox",
+        "com.johngilb.blackbox",
+        "0.1.0",
+        "BlackBox.zip",
+        (
+            "BlackBox/BlackBox.dll",
+            "BlackBox/LICENSE.txt",
+            "BlackBox/README.md",
+        ),
+    ),
+    (
+        "JohnGilb/SailwindPerformance",
+        "com.johngilb.sailwindperformance",
+        "1.3.1",
+        "SailwindPerformance.zip",
+        (
+            "SailwindPerformance/LICENSE.txt",
+            "SailwindPerformance/SailwindPerformance.dll",
+        ),
+    ),
+    (
+        "Skeptic043/Sailwind-Lowland-Craft",
+        "com.skeptic043.sailwind.lowlandcraft",
+        "v0.4.1",
+        "LowlandCraft-0.4.1.zip",
+        (
+            "manifest.json",
+            "README.md",
+            "CHANGELOG.md",
+            "LICENSE",
+            "LICENSES.md",
+            "icon.png",
+            "BepInEx/plugins/LowlandCraft/LowlandCraft.dll",
+            "BepInEx/plugins/LowlandCraft/bundles/lemsteraak",
+            "BepInEx/plugins/LowlandCraft/bundles/yacht",
+        ),
+    ),
+    (
+        "OatmealBowl/Steamwind",
+        "net.steampacket.steamwind",
+        "v0.6.1",
+        "Steamwind-0.6.1.zip",
+        (
+            "BepInEx/plugins/Steamwind/LICENSE.md",
+            "BepInEx/plugins/Steamwind/Steamwind.dll",
+            "BepInEx/plugins/Steamwind/THIRD-PARTY-NOTICES.md",
+        ),
+    ),
+    (
+        "OatmealBowl/Puffin",
+        "net.steampacket.puffin",
+        "v0.6.2.1",
+        "Puffin-0.6.2.1.zip",
+        (
+            "BepInEx/plugins/Puffin/LICENSE.md",
+            "BepInEx/plugins/Puffin/Puffin.dll",
+            "BepInEx/plugins/Puffin/SoundCredits.md",
+            "BepInEx/plugins/Puffin/THIRD-PARTY-NOTICES.md",
+        ),
+    ),
+    (
+        "aladinkinach/Sailwind-Woodcutting-Mod",
+        "local.aladin.sailwind.woodcutting",
+        "v0.2.3",
+        "SailwindWoodcutting.dll",
+        ("SailwindWoodcutting.dll",),
+    ),
+    (
+        "pander33/SailwindCoop",
+        "com.sailwind.coop",
+        "v0.20.2",
+        "SailwindCoop-0.20.2.zip",
+        (
+            "BepInEx/patchers/SailwindCoop/SailwindCoop.Patcher.dll",
+            "BepInEx/plugins/SailwindCoop/Facepunch.Steamworks.Win64.dll",
+            "BepInEx/plugins/SailwindCoop/LiteNetLib.dll",
+            "BepInEx/plugins/SailwindCoop/SailwindCoop.dll",
+            "BepInEx/plugins/SailwindCoop/steam_api64.dll",
+            "BepInEx/plugins/SailwindCoop/native/sailwind_opus.dll",
+            "BepInEx/plugins/SailwindCoop/native/sailwind_rnnoise.dll",
+            "BepInEx/plugins/SailwindCoop/sounds/landho.wav",
+        ),
+    ),
 ]
 
 RELEASE_TAG_OVERRIDES = {
@@ -1122,6 +1286,10 @@ FIXED_PLUGIN_FOLDERS = {
 }
 
 RUNTIME_LAYOUT_FOLDERS = {
+    "Dixiecapt/The-Starling": "DispatchCutter",
+    "kygj42-alt/CoffeeInBottleMod": "CoffeeInBottleMod",
+    "Viking-D-Mike/BooksAndPaints": "BibliotecaMod",
+    "Dixiecapt/Gallus-Refit": "GallusRefitSupportPatch",
     "Viking-D-Mike/MusicMod": "LaudMod",
     "DogEggz01/ShipwrightTransportation": "ShipwrightAndTransport",
     "Dixiecapt/FurstMate": "FurstMate",
@@ -1137,6 +1305,8 @@ RUNTIME_LAYOUT_FOLDERS = {
     "FluffyJesus/Terra_Incognita": "TerraIncognita",
     "Skeptic043/Sailwind-HelmVR": "HelmVR",
     "Regnion/Swan-class_Sloop-of-War": "Swan",
+    "Skeptic043/Sailwind-Lowland-Craft": "LowlandCraft",
+    "pander33/SailwindCoop": "SailwindCoop",
 }
 
 
@@ -1150,13 +1320,12 @@ def _catalog_data():
 
 def test_supplemental_catalog_has_unique_matching_release_entries():
     mods, versions = _catalog_data()
-    mod_guids = [item["guid"] for item in mods]
-    version_guids = [item["guid"] for item in versions]
-    assert len(mod_guids) == len(set(mod_guids))
-    assert len(version_guids) == len(set(version_guids))
-    assert set(mod_guids) == set(version_guids)
-    repos = {item["guid"]: item["repo"] for item in mods}
-    assert all(item["repo"] == repos[item["guid"]] for item in versions)
+    # A fork may keep its original's GUID, so each source is a GUID and repository pair.
+    mod_sources = [(item["guid"], item["repo"]) for item in mods]
+    version_sources = [(item["guid"], item["repo"]) for item in versions]
+    assert len(mod_sources) == len(set(mod_sources))
+    assert len(version_sources) == len(set(version_sources))
+    assert set(mod_sources) == set(version_sources)
 
 
 def test_unavailable_or_obsolete_mods_are_not_listed():
@@ -1175,10 +1344,9 @@ def test_catalog_release_resolves_and_preserves_plugin_payload(
     tmp_path, monkeypatch, repo, guid, version_raw, asset_name, files
 ):
     entries = merge_catalog(*_catalog_data())
-    matching = [entry for entry in entries if guid in entry.guids]
+    matching = [entry for entry in entries if guid in entry.guids and entry.repo == f"https://github.com/{repo}"]
     assert len(matching) == 1
     entry = matching[0]
-    assert entry.repo == f"https://github.com/{repo}"
     assert entry.latest_raw == version_raw
     assert entry.available
 
@@ -1215,6 +1383,11 @@ def test_catalog_release_resolves_and_preserves_plugin_payload(
         "assets": [{"name": asset_name, "browser_download_url": asset_url}],
     }
 
+    if repo == "Dixiecapt/Gallus-Refit":
+        # The manual ZIP splits the two plugins across folders. Offer it first to test selection.
+        manual_url = asset_url.replace("-thunderstore.zip", ".zip")
+        release_payload["assets"].insert(0, {"name": "GallusRefit-1.6.4.zip", "browser_download_url": manual_url})
+
     class ReleaseHttp:
         token = ""
 
@@ -1250,6 +1423,10 @@ def test_catalog_release_resolves_and_preserves_plugin_payload(
     extracted_names = {path.name for path in extracted.rglob("*") if path.is_file()}
     # All runtime binaries and asset files must survive folder filtering.
     for name in files:
+        if name.startswith("BepInEx/patchers/"):
+            patchers = store.mod_patchers(meta.guid, meta.version)
+            assert list(patchers.rglob(Path(name).name))
+            continue
         runtime_file = (
             name.lower().endswith(".dll")
             or ("/" in name and not name.startswith(("docs/", "licenses/", "Companion/")))
